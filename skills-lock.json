@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "frontend-app-builder": {
+      "commit": "31d70cc1dabdeb08f4e12e9b2209de4d262e7f96",
+      "computedHash": "4d173ed7b82272ad8830096f9070de41798fdaf1aca160881c7458085327c748",
+      "skillPath": "plugins/build-web-apps/skills/frontend-app-builder/SKILL.md",
+      "source": "openai/plugins",
+      "sourceType": "github"
+    },
+    "frontend-testing-debugging": {
+      "commit": "31d70cc1dabdeb08f4e12e9b2209de4d262e7f96",
+      "computedHash": "976301ffb5ed66453bac86d94fcd62532cf18af394a765b2bb02fbc9aa60244e",
+      "skillPath": "plugins/build-web-apps/skills/frontend-testing-debugging/SKILL.md",
+      "source": "openai/plugins",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
