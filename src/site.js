@@ -1,142 +1,304 @@
-(() => {
-  const $ = (selector) => document.querySelector(selector);
-  const $$ = (selector) => [...document.querySelectorAll(selector)];
-  const main = $('main');
-  const initialTitle = document.title;
-  const pages = $$('[data-page]');
-  const entries = $$('[data-entry]');
-  const jobs = $$('[data-job]');
-  const tabs = $$('[data-tab]');
-  const card = $('#card');
-  const copy = $('.copy');
-  const copyLabel = $('.copy span');
-  const originalLabel = copyLabel.textContent;
-  const siteUrl =
-    location.protocol === 'file:' ? $('meta[property="og:url"]').content : new URL('./', location.href).href;
-  let opener;
-  let resetLabel;
-  history.scrollRestoration = 'manual';
+import { bindCareer } from './career.js';
+import { bindSkills } from './skills.js';
+import { bindTerrain } from './terrain.js';
 
-  function setJob(active) {
-    for (const button of jobs) {
-      const open = button.dataset.job === active;
-      button.setAttribute('aria-expanded', String(open));
-      document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
+const main = $('#main'),
+  mast = $('#mast'),
+  cover = $('.cover'),
+  card = $('#card');
+const pages = $$('[data-page]'),
+  slides = $$('[data-slide]');
+const career = bindCareer($('#career'));
+const query = matchMedia('(prefers-reduced-motion: reduce)');
+const initialTitle = document.title;
+const url =
+  location.protocol === 'file:' ? $('meta[property="og:url"]').content : new URL('./', location.href).href;
+history.scrollRestoration = 'manual';
+
+let page,
+  skills,
+  terrain,
+  selected = slides[0],
+  motion = !query.matches;
+let sculpture,
+  sculptureModule,
+  visibleWork = false,
+  visibleHome = false;
+let selectedArt = null,
+  attempted = false;
+
+function canAnimate() {
+  return motion && !document.hidden && !$('dialog[open]');
+}
+
+// The home scene is independent of Three. Only the currently visible sculpture needs it.
+async function syncAnimation() {
+  const moving = canAnimate();
+  skills?.setActive(moving && page === 'skills');
+  if (page === 'home' && motion && !terrain && !attempted) {
+    attempted = true;
+    try {
+      terrain = bindTerrain(cover);
+    } catch (error) {
+      console.warn('Static terrain', error);
     }
   }
-
-  function renderRoute({ initial = false, restore, toggle } = {}) {
-    const [slug, key] = location.hash.slice(1).split('/');
-    const page = pages.find((p) => p.dataset.page === slug) || pages[0];
-    const name = page.dataset.page;
-    const entry = name === 'career' ? entries.find((el) => el.dataset.entry === key) : null;
-    const owner = entry?.closest('.job');
-    $('dialog[open]')?.close();
-    for (const section of pages) section.hidden = section !== page;
-    for (const tab of tabs) {
-      if (tab.dataset.tab === name) tab.setAttribute('aria-current', 'page');
-      else tab.removeAttribute('aria-current');
-    }
-    document.title =
-      name === 'home'
-        ? initialTitle
-        : $('.mast [aria-current]').textContent + '｜' + $('.brand span').textContent;
-    setJob(owner?.dataset.entry);
-    if (toggle) {
-      toggle.focus({ preventScroll: true });
-      toggle.scrollIntoView({ block: 'nearest' });
+  terrain?.setActive(page === 'home' && moving && visibleHome);
+  const play = page === 'home' && moving && visibleWork;
+  if (selectedArt !== selected) {
+    sculpture?.destroy();
+    sculpture = null;
+    selectedArt = null;
+  }
+  sculpture?.setActive(play);
+  if (!play || selectedArt === selected || !selected.querySelector('.art-piece').offsetWidth) return;
+  const target = (selectedArt = selected);
+  try {
+    sculptureModule ??= import('./sculptures.js');
+    const { mountSculpture } = await sculptureModule;
+    if (selected !== target || !target.querySelector('.art-piece').offsetWidth) {
+      if (selectedArt === target) selectedArt = null;
       return;
     }
-    const target = entry || main;
-    if (!initial) target.focus({ preventScroll: true });
-    if (Number.isFinite(restore)) window.scrollTo(0, restore);
-    else if (entry) entry.scrollIntoView({ block: 'start' });
-    else window.scrollTo(0, 0);
+    if (!sculpture && selectedArt === target)
+      sculpture = mountSculpture(target.querySelector('.art-piece'), target.dataset.slide);
+    sculpture?.setActive(visibleWork && page === 'home' && canAnimate());
+  } catch (error) {
+    console.warn('Static project artwork', error);
   }
+}
 
-  function navigate(hash, toggle) {
-    if (hash !== location.hash) {
-      history.replaceState({ y: scrollY }, '', location.href);
-      history.pushState(null, '', hash);
-    }
-    renderRoute({ toggle });
+const scenes = new IntersectionObserver((changes) => {
+  for (const change of changes) {
+    if (change.target === cover) visibleHome = change.isIntersecting;
+    if (change.target.matches('[data-art]') && selected.contains(change.target))
+      visibleWork = change.isIntersecting;
+    change.target.classList.toggle('paused', !change.isIntersecting);
   }
-  window.addEventListener('popstate', (e) => renderRoute({ restore: e.state?.y }));
-  renderRoute({ initial: true });
+  syncAnimation();
+});
+[cover, $('.portrait-frame'), ...$$('[data-art]')].forEach((el) => scenes.observe(el));
 
-  function openDialog(trigger) {
-    opener = trigger;
-    const dialog = document.getElementById(trigger.dataset.dialog);
-    if (dialog === card && !$('.qr svg')) {
-      const code = qrcode(0, 'M');
-      code.addData(siteUrl);
-      code.make();
-      $('.qr').innerHTML = code.createSvgTag({ scalable: true, cellSize: 4, margin: 16 });
-    }
-    dialog.showModal();
-    dialog.scrollTop = 0;
-    dialog.querySelector('.close').focus({ preventScroll: true });
+function setMotion(value) {
+  const saved = position();
+  motion = value;
+  document.body.classList.toggle('still', !motion);
+  syncAnimation();
+  // Keep the current text in view even when the pinned camera travel is removed.
+  if (page === 'home') restorePosition(saved);
+}
+query.addEventListener('change', (e) => setMotion(!e.matches));
+document.addEventListener('visibilitychange', syncAnimation);
+window.addEventListener('pageshow', syncAnimation);
+
+function switchProject(key) {
+  const index = Math.max(
+    0,
+    slides.findIndex((el) => el.dataset.slide === key)
+  );
+  if (selected === slides[index]) return;
+  selected = slides[index];
+  visibleWork = false;
+  slides.forEach((slide) => (slide.hidden = slide !== selected));
+  $('.project-switch b').textContent = String(index + 1).padStart(2, '0');
+  $('.project-switch i').textContent = selected.getAttribute('aria-label');
+  for (const link of $$('[data-step]')) {
+    link.href = '#' + slides[(index + Number(link.dataset.step) + slides.length) % slides.length].id;
   }
-
-  for (const dialog of $$('dialog')) {
-    dialog.addEventListener('close', () => {
-      opener?.focus({ preventScroll: true });
-      clearTimeout(resetLabel);
-      copyLabel.textContent = originalLabel;
-      $('.manual').hidden = true;
-    });
-    // Keep keyboard traversal inside the dialog, including at the browser chrome boundary.
-    dialog.addEventListener('keydown', (event) => {
-      if (event.key !== 'Tab') return;
-      const focusable = [...dialog.querySelectorAll('button, a[href], input')].filter(
-        (el) => !el.closest('[hidden]')
-      );
-      const [first, last] = [focusable[0], focusable.at(-1)];
-      if (document.activeElement === (event.shiftKey ? first : last)) {
-        event.preventDefault();
-        (event.shiftKey ? last : first).focus();
-      }
-    });
+  for (const link of $$('.work-index a')) {
+    if (link.hash === '#' + selected.id) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
   }
+}
 
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(siteUrl);
-      $('.manual').hidden = true;
-      copyLabel.textContent = copy.dataset.copied;
-      clearTimeout(resetLabel);
-      resetLabel = setTimeout(() => {
-        copyLabel.textContent = originalLabel;
-      }, 2400);
-    } catch {
-      clearTimeout(resetLabel);
-      copyLabel.textContent = originalLabel;
-      $('.manual').hidden = false;
-      const input = $('.manual input');
-      input.value = siteUrl;
-      input.focus();
-      input.select();
+function updateHeader() {
+  mast.classList.toggle(
+    'under',
+    page !== 'home' || scrollY > $('.journey').offsetHeight - cover.offsetHeight + 12
+  );
+}
+window.addEventListener('scroll', updateHeader, { passive: true });
+
+// A pinned hero, a font change or a rotation can move a chapter by several
+// hundred pixels. Store the nearest reading anchor as well as the scroll value.
+function position() {
+  const state = { y: scrollY, work: selected.dataset.slide };
+  if (page !== 'home') return state;
+  const chapter = [$('#work'), $('#strengths'), $('#about')].find(
+    (el) => el.getBoundingClientRect().top < innerHeight * 0.5
+  );
+  if (chapter) {
+    state.anchor = chapter.id;
+    state.offset = chapter.getBoundingClientRect().top;
+  } else {
+    state.progress = scrollY / Math.max(1, $('.journey').offsetHeight);
+  }
+  return state;
+}
+function restorePosition(saved) {
+  let y = saved.y;
+  if (page === 'home') {
+    if (saved.anchor)
+      y = scrollY + document.getElementById(saved.anchor).getBoundingClientRect().top - saved.offset;
+    else if (Number.isFinite(saved.progress)) y = saved.progress * $('.journey').offsetHeight;
+  }
+  window.scrollTo({ top: y, behavior: 'instant' });
+}
+function focusTarget(target) {
+  target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+}
+function route({ initial = false, restore, trigger } = {}) {
+  const [part, key] = location.hash.slice(1).split('/');
+  const next = ['career', 'skills'].includes(part) ? part : 'home';
+  const same = next === page;
+  page = next;
+  $('dialog[open]')?.close();
+  main.className = 'mode-' + page;
+  pages.forEach((p) => (p.hidden = p.dataset.page !== page));
+  for (const link of $$('[data-tab]')) {
+    if (link.dataset.tab === page) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  document.title =
+    page === 'home'
+      ? initialTitle
+      : $('[data-tab][aria-current]').textContent + '｜' + $('.logo').textContent;
+  if (page === 'career') career.navigate(key || '', !initial);
+  else if (page === 'skills') {
+    skills ??= bindSkills($('#skills'));
+    if (!initial) focusTarget($('#skills-title'));
+    window.scrollTo(0, 0);
+  } else {
+    if (!attempted && motion) syncAnimation();
+    if (part === 'work') switchProject(key);
+    else if (restore?.work) switchProject(restore.work);
+    const target = document.getElementById(['work', 'strengths', 'about'].includes(part) ? part : 'home');
+    const step = trigger?.hasAttribute('data-step');
+    if (!initial && !step) focusTarget(target);
+    if (!step) {
+      const y = target.getBoundingClientRect().top + scrollY;
+      const animate =
+        trigger && same && !initial && motion && !restore && Math.abs(y - scrollY) < innerHeight * 1.75;
+      window.scrollTo({ top: y, behavior: animate ? 'smooth' : 'instant' });
+    } else trigger.focus({ preventScroll: true });
+  }
+  if (Number.isFinite(restore?.y)) restorePosition(restore);
+  updateHeader();
+  syncAnimation();
+}
+
+function navigate(link) {
+  $('dialog[open]')?.close();
+  if (['#main', '#top'].includes(link.hash)) {
+    main.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: motion ? 'smooth' : 'instant' });
+    return;
+  }
+  if (link.hash !== location.hash) {
+    history.replaceState(position(), '', location.href);
+    history.pushState(null, '', link.hash);
+  }
+  route({ trigger: link });
+}
+
+const copy = $('#copy-url'),
+  label = copy.querySelector('span'),
+  original = label.textContent;
+let timer;
+function show(trigger) {
+  const dialog = document.getElementById(trigger.dataset.dialog);
+  const previous = $('dialog[open]');
+  const returnTo = previous?.returnTarget || trigger;
+  previous?.close();
+  // Safari may leave a pointer-activated button unfocused. Set an explicit
+  // return target, including when the visitor moves from the menu to the card.
+  returnTo.focus({ preventScroll: true });
+  dialog.returnTarget = returnTo;
+  if (dialog === card && !$('.qr-code svg')) {
+    const code = window.qrcode(0, 'M');
+    code.addData(url);
+    code.make();
+    $('.qr-code').innerHTML = code.createSvgTag({ scalable: true, cellSize: 4, margin: 16 });
+  }
+  dialog.showModal();
+  dialog.scrollTop = 0;
+  dialog.querySelector('.close-dialog').focus({ preventScroll: true });
+  syncAnimation();
+}
+
+for (const dialog of $$('dialog')) {
+  dialog.addEventListener('close', () => {
+    clearTimeout(timer);
+    label.textContent = original;
+    $('.manual').hidden = true;
+    if (!dialog.open) dialog.returnTarget = null;
+    syncAnimation();
+  });
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const nodes = [...dialog.querySelectorAll('a[href],button,input')].filter(
+      (el) => !el.closest('[hidden]')
+    );
+    const first = nodes[0],
+      last = nodes.at(-1);
+    if (document.activeElement === (e.shiftKey ? first : last)) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
     }
   });
-
-  document.addEventListener('click', (event) => {
-    const target = event.target;
-    if (target.matches('dialog')) return target.close();
-    if (target.closest('[data-close]')) return target.closest('dialog').close();
-    const trigger = target.closest('[data-dialog]');
-    if (trigger) return openDialog(trigger);
-    const job = target.closest('[data-job]');
-    if (job)
-      return navigate(
-        job.getAttribute('aria-expanded') === 'true' ? '#career' : '#career/' + job.dataset.job,
-        job
-      );
-    const link = target.closest('a[href^="#"]');
-    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
-    event.preventDefault();
-    if (['#main', '#top'].includes(link.hash)) {
-      main.focus({ preventScroll: true });
-      window.scrollTo(0, 0);
-    } else navigate(link.hash);
-  });
-})();
+}
+copy.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(url);
+    if (!card.open) return;
+    $('.manual').hidden = true;
+    label.textContent = copy.dataset.copied;
+    clearTimeout(timer);
+    timer = setTimeout(() => (label.textContent = original), 2400);
+  } catch {
+    if (!card.open) return;
+    clearTimeout(timer);
+    label.textContent = original;
+    $('.manual').hidden = false;
+    const box = $('.manual input');
+    box.value = url;
+    box.focus();
+    box.select();
+  }
+});
+document.addEventListener('click', (e) => {
+  if (e.defaultPrevented) return;
+  const target = e.target;
+  if (target.matches('dialog') || target.closest('[data-close]')) return target.closest('dialog').close();
+  const opener = target.closest('[data-dialog]');
+  if (opener) return show(opener);
+  if (target.closest('[data-motion]')) return setMotion(!motion);
+  const link = target.closest('a[href^="#"]');
+  if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
+  e.preventDefault();
+  navigate(link);
+});
+// Fragment scrolling occurs after popstate in some engines. Restore the intended
+// chapter once the browser has finished positioning the built-in anchor.
+let routeFrame;
+function onHistory() {
+  cancelAnimationFrame(routeFrame);
+  routeFrame = requestAnimationFrame(() => route({ restore: history.state }));
+}
+window.addEventListener('popstate', onHistory);
+window.addEventListener('hashchange', onHistory);
+const initialHash = location.hash;
+if (initialHash)
+  window.addEventListener(
+    'load',
+    () =>
+      requestAnimationFrame(() => {
+        if (location.hash === initialHash) route({ initial: true });
+      }),
+    { once: true }
+  );
+document.body.classList.toggle('still', !motion);
+route({ initial: true });

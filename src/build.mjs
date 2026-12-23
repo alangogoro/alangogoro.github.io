@@ -6,7 +6,17 @@ const base = new URL((process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/
 if (!['https:', 'http:'].includes(base.protocol)) throw Error('Invalid SITE_URL');
 
 mkdirSync('dist/assets', { recursive: true });
-for (const file of ['alan.webp', 'wave.webp', 'share.jpg', 'icon.svg']) {
+for (const file of [
+  'alan.webp',
+  'hero.webp',
+  'portrait.webp',
+  'ridge.webp',
+  'onmind.webp',
+  'tabletop.webp',
+  'bag.webp',
+  'share.jpg',
+  'icon.svg',
+]) {
   copyFileSync('assets/' + file, 'dist/assets/' + file);
 }
 for (const project of content.career.projects) {
@@ -23,6 +33,13 @@ for (const font of ['space-grotesk', 'jetbrains-mono']) {
 }
 copyFileSync('node_modules/lucide-static/LICENSE', 'dist/assets/lucide-license.txt');
 copyFileSync('node_modules/qrcode-generator/dist/qrcode.js', 'dist/qr.js');
-copyFileSync('src/site.css', 'dist/site.css');
-copyFileSync('src/site.js', 'dist/site.js');
+copyFileSync('node_modules/three/LICENSE', 'dist/assets/three-license.txt');
+for (const file of ['three.core.min.js', 'three.module.min.js'])
+  copyFileSync('node_modules/three/build/' + file, 'dist/' + file);
+for (const file of ['site', 'career', 'skills', 'terrain', 'sculptures'])
+  copyFileSync('src/' + file + '.js', 'dist/' + file + '.js');
+const styles = ['site', 'career', 'skills', 'responsive'].map((file) =>
+  readFileSync('src/' + file + '.css', 'utf8')
+);
+writeFileSync('dist/site.css', styles.join('\n'));
 writeFileSync('dist/index.html', render(content, base));

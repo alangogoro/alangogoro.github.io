@@ -53,3 +53,67 @@ test('Local assets, no external scripts, complete share metadata at a Pages subp
     ['https://github.com/alangogoro?tab=repositories']
   );
 });
+
+test('All public copy, proficiency evidence and destinations are present without Javascript', () => {
+  const escaped = (text) =>
+    text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+  function verify(tree, key) {
+    if (typeof tree === 'string') {
+      if (key !== 'icon') assert.ok(html.includes(escaped(tree)), tree);
+    } else if (tree) {
+      for (const [k, v] of Object.entries(tree)) verify(v, k);
+    }
+  }
+  const { skills, ...rest } = data;
+  verify(rest);
+  verify(skills.intro);
+  verify(skills.badges);
+  for (const { title, rows } of skills.groups) {
+    verify(title);
+    for (const [name, type, detail] of rows) {
+      verify(name);
+      verify(detail);
+      if (type) assert.ok(skills.badges[type]);
+    }
+  }
+  assert.equal(matches(/class="skills-panel" id="([^"]+)"/g).length, skills.groups.length);
+  assert.equal(matches(/<dt translate="(no)">/g).length, skills.groups.flatMap((g) => g.rows).length);
+});
+
+test('Static alternatives and links survive on a Pages subpath', () => {
+  const css = readFileSync('dist/site.css', 'utf8');
+  const assets = Array.from(css.matchAll(/url\(["']?(\.\/assets\/[a-z.-]+)["']?\)/g), (m) => m[1]);
+  assert.ok(assets.includes('./assets/hero.webp') && assets.includes('./assets/portrait.webp'));
+  for (const path of assets) assert.ok(existsSync('dist/' + path), path);
+  const ids = matches(/data-slide="([^"]+)"/g);
+  assert.deepEqual(ids, ['onmind', 'tabletop', 'ai-bag']);
+  for (const id of ids) {
+    assert.ok(html.includes('id="work/' + id + '"'));
+    assert.ok(html.includes('id="case-' + id + '"'));
+    assert.ok(html.includes('href="#career/' + id + '"'));
+  }
+  assert.deepEqual(matches(/data-career-tab="([^"]+)"/g), ['work', 'projects', 'education', 'awards']);
+  for (const file of [
+    'terrain',
+    'skills',
+    'career',
+    'sculptures',
+    'three.module.min',
+    'three.core.min',
+    'qr',
+    'site',
+  ]) {
+    assert.ok(existsSync('dist/' + file + '.js'), file);
+  }
+});
+
+test('Biography, skill and career text are escaped before rendering', () => {
+  const sample = structuredClone(data);
+  const input = '<img onerror="test" src=x> &';
+  sample.home.summary = input;
+  sample.career.intro = input;
+  sample.skills.intro = input;
+  const result = render(sample, new URL('https://example.org/'));
+  assert.equal(result.includes(input), false);
+  assert.equal(result.split('&lt;img onerror=&quot;test&quot; src=x&gt; &amp;').length, 4);
+});

@@ -1,107 +1,140 @@
-function projectMeta({ career, icon, title }, feature, item, inDialog = false) {
-  const job = career.jobs.find((entry) => entry.items.includes(item));
-  return `<div class="meta">
-      <span class="badge">${feature.category}</span>
-      <span class="date">${icon('calendar-days')}${item.period || job.period}</span>
-      ${inDialog ? '' : `<span>${feature.badge}</span>`}
-    </div>
-    <h3 translate="no">${title(item)}</h3>`;
+function factRows(f) {
+  return `<dl class="fact-row">${f.facts
+    .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
+    .join('')}</dl>`;
+}
+function stack(values) {
+  return `<ul class="technology" translate="no">${values.map((t) => `<li>${t}</li>`).join('')}</ul>`;
 }
 
-function facts(feature) {
-  return `<dl class="facts">${feature.facts
-    .map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`)
-    .join('')}</dl>`;
+function caseTrace(id) {
+  const paths = {
+    onmind: 'M318 309 C481 235 525 390 659 428 Q745 462 790 435 M625 411 C780 295 846 462 970 498',
+    tabletop: 'M366 898 C482 849 578 877 610 842 S560 801 554 780 S607 746 660 752 S819 790 875 738 L968 738',
+    'ai-bag':
+      'M632 748 C609 619 459 658 507 600 S773 552 774 512 S626 478 702 423 Q743 390 847 380 C877 366 880 313 928 296',
+  };
+  return `<svg class="case-signal" viewBox="0 0 1254 1254" aria-hidden="true"><path d="${paths[id]}" class="glint" pathLength="1000" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>`;
 }
 
 export function featuredSection(ctx) {
-  const { ui, featured, find, icon, bullets, tags } = ctx;
-  return `<section class="section">
-    <div class="row"><h2 class="heading">${ui.selected}</h2>
-      <a class="text-link" href="#career">${ui.viewCareer}${icon('arrow-right')}</a>
-    </div>
-    <div class="grid">${featured
-      .map((feature) => {
-        const item = find(feature.id);
-        const detail = feature.contribution ? ui.division : ui.details;
-        const related = item.role ? ui.relatedProject : ui.relatedJob;
-        return `<article class="featured panel">
-        <div>
-          ${projectMeta(ctx, feature, item)}
-          <p class="lead">${feature.lead}</p>
-          ${bullets(feature.bullets)}
-          ${tags(item.tech.slice(0, 5))}
-        </div>
-        <div class="outcomes">
-          ${facts(feature)}
-          <div class="buttons">
-            <button class="primary" aria-haspopup="dialog" aria-label="${detail} ${
-          item.name
-        }" data-dialog="case-${item.id}">${detail}</button>
-            <a class="secondary" aria-label="${related} ${item.name}" href="#career/${
-          item.id
-        }">${related}${icon('arrow-up-right')}</a>
-          </div>
-        </div>
-      </article>`;
-      })
-      .join('')}</div>
-  </section>`;
-}
+  const { D, ui, icon, findItem, projectKeys, two, feature } = ctx;
+  function slide(id, i) {
+    const f = feature(id),
+      it = findItem(id),
+      art = id === 'ai-bag' ? 'bag' : id,
+      job = D.career.jobs.find((j) => j.items.includes(it));
+    return `<article class="slide" data-slide="${id}" id="work/${id}" aria-label="${it.name}" ${
+      i ? 'hidden' : ''
+    }>
+    <div class="work-body">
+ <div class="art-piece" data-art="${id}" style="background-image:var(--${art})" aria-hidden="true">${caseTrace(
+      id
+    )}</div>
+ <div class="work-text"><div class="work-meta"><span>${f.category}</span>${it.period || job.period}　·　${
+      f.badge
+    }</div>
+ <h3>${it.name}</h3><span class="work-kind">${it.context}</span>
+ <p class="work-lead">${f.lead}</p>
+ <ul class="work-bullets">${f.bullets.map((t) => `<li>${t}</li>`).join('')}</ul>
+ ${stack(it.tech.slice(0, 5))}
+ <div class="linkline"><button class="solid-cta" data-dialog="case-${id}" aria-label="${
+      f.contribution ? ui.division : ui.details
+    } ${it.name}" aria-haspopup="dialog">${f.contribution ? ui.division : ui.details} ${icon(
+      'arrow-up-right'
+    )}</button>
+ <a class="text-cta" href="#career/${id}">${it.role ? ui.relatedProject : ui.relatedJob} ${icon(
+      'arrow-up-right'
+    )}</a></div></div></div>
+ ${factRows(f)}
 
-function caseDialog(ctx, feature, close) {
-  const { ui, find, tags, icon } = ctx;
-  const item = find(feature.id);
-  return `<dialog class="case" id="case-${item.id}" aria-label="${item.name}｜${item.context}">
-    <div class="inside">
-      ${close}
-      ${projectMeta(ctx, feature, item, true)}
-      <p class="assignment">${
-        item.role || `${ctx.career.jobs.find((job) => job.items.includes(item)).position}｜${feature.badge}`
-      }</p>
-      <div class="comparison">
-        ${
-          feature.contribution
-            ? `<section><h4>${icon('users-round')}${ui.contribution}</h4><p>${
-                feature.contribution
-              }</p></section>`
-            : `<section class="problem"><h4>${icon('circle-alert')}${ui.problem}</h4><p>${
-                feature.problem
-              }</p></section>
-           <section><h4>${icon('circle-check')}${ui.solution}</h4><p>${feature.solution}</p></section>`
-        }
-      </div>
-      ${facts(feature)}
-      <h4>${ui.implementation}</h4>
-      <ol>${feature.steps.map((text) => `<li>${text}</li>`).join('')}</ol>
-      ${tags(item.tech)}
-      <button class="secondary end" data-close>${ui.close}</button>
-    </div>
-  </dialog>`;
+  </article>`;
+  }
+  const switcher = (offset, label, arrow) =>
+    `<a class="circle-link" href="#work/${projectKeys.at(offset)}" data-step="${Math.sign(
+      offset
+    )}" aria-label="${label}">${icon(arrow)}</a>`;
+  return `<section id="work" class="chapter work-scene" aria-labelledby="work-title" aria-roledescription="輪播">
+ <div class="project-head"><div><p class="eyebrow">01.2　/　SELECTED WORK</p><h2 class="scene-title" id="work-title">${
+   ui.selected
+ }</h2></div>
+ <div class="project-switch"><span aria-live="polite" aria-atomic="true"><b>01</b> / ${two(
+   projectKeys.length
+ )}<i class="sr-only">${findItem(projectKeys[0]).name}</i></span>
+ ${switcher(-1, '上一個專案', 'arrow-left')}${switcher(1, '下一個專案', 'arrow-right')}</div></div>
+ ${projectKeys.map(slide).join('')}
+ <nav aria-label="切換精選成就" class="work-index">${projectKeys
+   .map(
+     (k, i) => `<a href="#work/${k}" ${i ? '' : 'aria-current="true"'}>${two(i + 1)}　${findItem(k).name}</a>`
+   )
+   .join('')}<a href="#career">${ui.viewCareer} ${icon('arrow-up-right')}</a></nav>
+ </section>`;
 }
+export function dialogs(ctx, contacts, closeButton) {
+  const { D, ui, person, icon, findItem, projectKeys, two, roleLabel, feature } = ctx;
+  function contactMarkup() {
+    return `<div class="card-inner">${closeButton}<h2 class="eyebrow" id="card-title">CONTACT　 / 　${
+      ui.card
+    }</h2>
+ <div class="id-main"><div class="id-photo" role="img" aria-label="${person.portrait}"></div>
+ <div><h3>${person.name}</h3><span>${person.english}</span><p>${roleLabel}</p></div>
+ <div class="qr-code" role="img" aria-label="${ui.qr}"></div></div>
+ <h4>${ui.highlights}</h4>
+ <div class="highlights">${projectKeys
+   .map(
+     (k) =>
+       `<a href="#work/${k}"><strong>${findItem(k).name}</strong><span>${feature(k).highlight}</span>${icon(
+         'arrow-up-right'
+       )}</a>`
+   )
+   .join('')}</div>
+ <button id="copy-url" data-copied="${ui.copied}" class="solid-cta">${icon('copy')}<span aria-live="polite">${
+      ui.copy
+    }</span></button>
+ <div class="manual" hidden><label>${ui.manual}<input type="url" aria-label="${
+      ui.website
+    }" readonly autocomplete="off"></label></div>
+ ${contacts}</div>`;
+  }
 
-export function dialogs(ctx) {
-  const { ui, featured, find, icon, avatar, personName, contacts } = ctx;
-  const close = `<button class="close" data-close aria-label="${ui.close}">${icon('x')}</button>`;
-  return `<dialog id="card" aria-labelledby="card-title">
-    <div class="inside">
-      ${close}
-      <h2 class="meta" id="card-title">${icon('id-card')}${ui.card}</h2>
-      <div class="card-id">
-        ${avatar}<h3>${personName}</h3><div class="qr" role="img" aria-label="${ui.qr}"></div>
-      </div>
-      <h4>${ui.highlights}</h4>
-      <ul>${featured
-        .map((feature) => `<li><strong>${find(feature.id).name}</strong><p>${feature.highlight}</p></li>`)
-        .join('')}</ul>
-      <button class="primary copy" data-copied="${ui.copied}">${icon('copy')}<span aria-live="polite">${
-    ui.copy
-  }</span></button>
-      <div class="manual" hidden><label>${ui.manual}<input readonly type="url" name="website" aria-label="${
-    ui.website
-  }" autocomplete="off"></label></div>
-      ${contacts()}
-    </div>
-  </dialog>
-  ${featured.map((feature) => caseDialog(ctx, feature, close)).join('')}`;
+  function caseMarkup(id) {
+    const f = feature(id),
+      i = findItem(id);
+    return `<div class="decision-inner">${closeButton}<p class="eyebrow">${f.category}　 / 　${
+      f.contribution ? ui.division : ui.details.slice(2)
+    }</p>
+ <p class="case-period">${
+   i.period || D.career.jobs.find((j) => j.items.includes(i)).period
+ }</p><h2 id="case-title-${id}">${i.name}<span>${i.context}</span></h2><p class="assignment">${
+      i.role || D.career.jobs.find((j) => j.items.includes(i)).position + '｜' + f.badge
+    }</p>
+ <div class="approach">${(f.contribution
+   ? [[ui.contribution, f.contribution]]
+   : [
+       [ui.problem, f.problem],
+       [ui.solution, f.solution],
+     ]
+ )
+   .map(([h, t]) => `<section><h3>${h}</h3><p>${t}</p></section>`)
+   .join('')}</div>
+ ${factRows(f)}
+ <h3>${ui.implementation}</h3><ol class="case-steps">${f.steps
+      .map((t, j) => `<li><span>${two(j + 1)}</span>${t}</li>`)
+      .join('')}</ol>
+ ${stack(i.tech)}<div class="case-end"><a href="#career/${id}" class="text-cta">${
+      i.role ? ui.relatedProject : ui.relatedJob
+    } ${icon('arrow-up-right')}</a><button class="text-cta" data-close>${ui.close} ${icon(
+      'x'
+    )}</button></div></div>`;
+  }
+
+  return `<dialog class="contact-modal" id="card" aria-labelledby="card-title">${contactMarkup()}</dialog>
+ ${projectKeys
+   .map(
+     (id) =>
+       `<dialog class="case-modal" id="case-${id}" aria-labelledby="case-title-${id}">${caseMarkup(
+         id
+       )}</dialog>`
+   )
+   .join('')}`;
 }

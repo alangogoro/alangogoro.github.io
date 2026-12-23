@@ -6,7 +6,11 @@
     "build": "node src/build.mjs",
     "preview": "node src/preview.mjs",
     "start": "npm run build && npm run preview",
-    "test": "node --test"
+    "test": "node --test",
+    "check:browser": "node checks/browser.mjs",
+    "check:touch": "node checks/touch.mjs",
+    "check:a11y": "node checks/accessibility.mjs",
+    "capture": "node checks/capture.mjs"
   },
   "engines": {
     "node": ">=22"
@@ -15,11 +19,13 @@
     "@fontsource-variable/jetbrains-mono": "5.3.1",
     "@fontsource-variable/space-grotesk": "5.3.1",
     "lucide-static": "0.468.0",
-    "qrcode-generator": "2.0.4"
+    "qrcode-generator": "2.0.4",
+    "three": "0.180.0"
   },
   "devDependencies": {
     "axe-core": "4.14.1",
     "jsqr": "1.4.0",
+    "playwright": "1.58.2",
     "pngjs": "7.0.0"
   }
 }
