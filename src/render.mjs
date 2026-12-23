@@ -31,9 +31,9 @@ export function render(content, base) {
     icon,
     findItem: (id) => entries.get(id),
     feature: (id) => D.featured.find((f) => f.id === id),
-    projectKeys: ['onmind', 'tabletop', 'ai-bag'],
+    projectKeys: D.featured.map(({ id }) => id),
     two: (n) => String(n).padStart(2, '0'),
-    roleLabel: 'AI 應用與 iOS 開發',
+    roleLabel: D.home.roleLabel,
   };
   const { mast, menu, baseBar, contacts, close } = navigation(ctx);
   const body = `<a class="skip" href="#main">${ui.skip}</a>

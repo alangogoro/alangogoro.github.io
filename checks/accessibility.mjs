@@ -29,6 +29,7 @@ try {
       'work/onmind',
       'work/tabletop',
       'work/ai-bag',
+      'work/talkmate',
       'career',
       'career/projects',
       'career/awards',

@@ -14,6 +14,7 @@ for (const file of [
   'onmind.webp',
   'tabletop.webp',
   'bag.webp',
+  'talkmate.webp',
   'share.jpg',
   'icon.svg',
 ]) {

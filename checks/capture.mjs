@@ -62,14 +62,20 @@ try {
     await shoot('03-profile');
     await go('strengths');
     await shoot('04-strengths');
-    const ids = ['onmind', 'tabletop', 'ai-bag'];
-    for (const [i, id] of ids.entries()) {
+    // Preserve the published numbering for the original screens and details.
+    for (const [id, screen, detail] of [
+      ['onmind', '05', '08'],
+      ['tabletop', '06', '09'],
+      ['ai-bag', '07', '10'],
+      ['talkmate', '25', '26'],
+    ]) {
       await go('work/' + id);
-      await one('.slide:visible canvas').waitFor();
-      await shoot('0' + (i + 5) + '-' + id, id === 'ai-bag' ? 1530 : 880);
+      await one('[data-slide="' + id + '"]:visible canvas').waitFor();
+      await shoot(screen + '-' + id, id === 'ai-bag' ? 1530 : 880);
       if (!tablet) {
         await one('.slide:visible button').click();
-        await shoot(String(i + 8).padStart(2, '0') + '-' + id + '-detail');
+        await one('#case-' + id + '[open]').waitFor();
+        await shoot(detail + '-' + id + '-detail');
         await esc();
       }
     }

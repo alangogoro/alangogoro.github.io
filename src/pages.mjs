@@ -69,7 +69,7 @@ export function renderHome(ctx) {
 }
 
 export function navigation({ D, ui, person, icon, two }) {
-  const brand = `<a href="#home" class="logo" aria-label="${person.name} · 回首頁"><svg aria-hidden="true" viewBox="0 0 64 28" fill="none" stroke="currentColor" stroke-width="4"><path d="M2 26 19 3l16 20M30 18 43 3l18 23"/></svg>${person.name}</a>`;
+  const brand = `<a href="#home" class="logo" aria-label="${person.name} · 回首頁"><img src="./assets/icon.svg" width="64" height="64" alt="">${person.name}</a>`;
 
   const contactButton = `<button data-dialog="card" class="contact-btn" aria-haspopup="dialog" aria-label="聯絡我，${
     ui.card
@@ -81,9 +81,9 @@ export function navigation({ D, ui, person, icon, two }) {
     person.linkedin
   }" target="_blank" rel="noopener">${icon('linkedin')}${ui.linkedin}</a><a href="mailto:${
     person.email
-  }">${icon('mail')}${ui.email}</a><a href="tel:${person.phone.replaceAll('-', '')}" aria-label="${
+  }">${icon('mail')}${ui.email}</a><a href="tel:${person.phone.replaceAll('-', '')}" aria-label="撥打${
     ui.phone
-  } ${person.phone}">${icon('phone')}${person.phone}</a></div>`;
+  }">${icon('phone')}</a></div>`;
   const close = `<button class="circle-link close-dialog" data-close aria-label="${ui.close}">${icon(
     'x'
   )}</button>`;

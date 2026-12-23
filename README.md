@@ -5,10 +5,10 @@
 ## 導覽和動態
 
 - 首頁的滑鼠與觸控位置會改變 WebGL 2 點陣山谷的視角與高度。向下捲動時，鏡頭沿作品路徑前進，亮點跟著進度移動。可按圓形箭頭直接閱讀自介。
-- 頁首的三個節點和底部連結都能開啟作品。OnMind 的雙側臉沿用插畫，立體訊號在兩側傳遞。遊任有娛的骰子、棋子與棋盤，以及 AI-Bag 的書頁由 Three.js 繪製。移入作品可改變視角，點一下短暫加速。作品進入視窗時才會載入 Three.js。
+- 首頁地景的四個節點和底部連結都能開啟作品。OnMind 的訊號連起人物卡和客戶偏好，TalkMate 的訊號連起手機與視訊對話。Tabletop TW 的骰子、棋子與棋盤，以及 AI-Bag 的書頁由 Three.js 繪製。移入作品可改變視角，點一下短暫加速。作品進入視窗時才會載入 Three.js。
 - 技術版圖用 Canvas 2D 投影立體球面。橫向拖曳或按分類切換，也支援方向鍵、Home、End 和上／下一項按鈕。直向手勢保留捲動。
 - 選單與頁尾可以暫停動畫。依系統的減少動態偏好設定初始狀態。沒有 WebGL 2 時使用靜態地景和專案插畫，保留所有連結與說明。名片與案例採用原生 dialog，支援 Esc 與焦點返回。
-- 首頁段落使用 `#about`、`#strengths`、`#work/onmind`、`#work/tabletop`、`#work/ai-bag`。職涯分類使用 `#career/work`、`#career/projects`、`#career/education`、`#career/awards`。原有職涯網址繼續有效。
+- 首頁段落使用 `#about`、`#strengths`、`#work/onmind`、`#work/tabletop`、`#work/ai-bag`、`#work/talkmate`。職涯分類使用 `#career/work`、`#career/projects`、`#career/education`、`#career/awards`。原有職涯網址繼續有效。
 
 ## 本機預覽
 
@@ -23,18 +23,18 @@ npm start
 
 ## 更新內容
 
-- `person`、`meta`、`nav`、`ui` 管理聯絡方式、分享文案、導覽與介面文字。
-- `home`、`featured` 管理自介、指標、核心能力、成就卡、決策視窗與名片亮點。
+- `person`、`meta`、`nav`、`ui` 管理聯絡方式、分享文案、導覽與介面文字。名片和頁尾的電話只顯示圖示，`tel:` 連結仍包含公開可讀的號碼。
+- `home`、`featured` 管理自介、指標、核心能力、成就卡、決策視窗與名片亮點。`featured` 的順序決定作品編號。
 - `career.jobs`、`career.projects` 管理工作及專案。請保留既有的 `id`，以維持外部連結。新增項目時，使用唯一的英數短名與連字號。
 - `skills.groups` 的每列依序是技術名稱、證據類型和實作場景。類型可填 `live`、`project`、`course`，不標示時用 `null`。
 
-網址使用 `#home`、`#career`、`#skills`。每段工作和每個專案都可直接開啟，例如[三貝德](http://127.0.0.1:4173/#career/sanbyte)、[Tasker](http://127.0.0.1:4173/#career/tasker)、[心上 OnMind](http://127.0.0.1:4173/#career/onmind) 和[遊任有娛](http://127.0.0.1:4173/#career/tabletop)。
+網址使用 `#home`、`#career`、`#skills`。每段工作和每個專案都可直接開啟，例如[三貝德](http://127.0.0.1:4173/#career/sanbyte)、[Tasker](http://127.0.0.1:4173/#career/tasker)、[OnMind](http://127.0.0.1:4173/#career/onmind)、[Tabletop TW](http://127.0.0.1:4173/#career/tabletop) 和 [TalkMate](http://127.0.0.1:4173/#career/talkmate)。
 
 ## 補上專案截圖
 
 將經過確認的圖片放到 `assets/`，把對應的 `media: null` 改成包含 `file`、`width`、`height`、`alt` 的物件。填入圖片檔名、實際像素寬高及描述畫面的替代文字。支援 WebP、PNG、JPG，檔名使用英數、底線或連字號。尚無圖片時保留 `null`。
 
-畫面只能使用虛構人物，請先排除真實聯絡資訊與第三方心得原文。遊任有娛須保留 `credit` 的前端製作註記。
+畫面只能使用虛構人物，請先排除真實聯絡資訊與第三方心得原文。Tabletop TW 須保留 `credit` 的前端製作註記。
 
 ## 建置與驗證
 

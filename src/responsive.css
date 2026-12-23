@@ -40,6 +40,17 @@
     font-size: 34px;
   }
 }
+@media (min-width: 601px) and (max-width: 900px) {
+  .quicklinks a {
+    font-size: clamp(13px, 1.92vw, 16px);
+    gap: 0.35em;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .quicklinks a span {
+    margin-right: 0.25em;
+  }
+}
 @media (max-aspect-ratio: 4/5) {
   .terrain {
     background-image: var(--portraitTerrain);
@@ -71,8 +82,8 @@
     gap: 12px;
     letter-spacing: 0.13em;
   }
-  .logo svg {
-    width: 38px;
+  .logo img {
+    width: 34px;
   }
   .top-actions {
     gap: 20px;
@@ -316,14 +327,14 @@
     left: var(--edge);
     right: var(--edge);
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr 1.28fr 0.9fr 1fr;
     min-height: 13%;
     bottom: 1%;
     background: none;
-    gap: 10px;
+    gap: clamp(5px, 2vw, 12px);
   }
   .quicklinks a {
-    font-size: 14px;
+    font-size: clamp(11px, 3.38vw, 14px);
     letter-spacing: 0.015em;
     display: flex;
     flex-direction: column;
@@ -344,12 +355,6 @@
     position: absolute;
     top: 15px;
     right: 9px;
-  }
-  .quicklinks a:nth-child(3) {
-    padding-left: 16px;
-  }
-  .quicklinks a:nth-child(2) {
-    padding-left: 9px;
   }
   .bio h2 {
     font-size: 35px;
@@ -449,9 +454,12 @@
     margin-right: 10px;
   }
   .work-index {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: 0 18px;
   }
   .work-index a:last-child {
+    grid-column: 1 / -1;
     width: 100%;
     margin-top: 10px;
   }
@@ -613,9 +621,6 @@
   .text-cta {
     font-size: 13px;
   }
-  .quicklinks a {
-    font-size: 12px;
-  }
   .work-index {
     gap: 4px 9px;
   }
@@ -687,6 +692,10 @@
   top: 58.5%;
 }
 .waypoint:nth-child(3) {
+  left: 70.18%;
+  top: 49.32%;
+}
+.waypoint:nth-child(4) {
   left: 82.32%;
   top: 37.7%;
 }
@@ -719,7 +728,8 @@
 .waypoint:is(:hover, :focus-visible),
 .cover:has(.quicklinks a:nth-child(1):is(:hover, :focus-visible)) .waypoint:nth-child(1),
 .cover:has(.quicklinks a:nth-child(2):is(:hover, :focus-visible)) .waypoint:nth-child(2),
-.cover:has(.quicklinks a:nth-child(3):is(:hover, :focus-visible)) .waypoint:nth-child(3) {
+.cover:has(.quicklinks a:nth-child(3):is(:hover, :focus-visible)) .waypoint:nth-child(3),
+.cover:has(.quicklinks a:nth-child(4):is(:hover, :focus-visible)) .waypoint:nth-child(4) {
   color: white;
   & span,
   &:before {
@@ -737,6 +747,10 @@
     top: 59.1%;
   }
   .waypoint:nth-child(3) {
+    left: 66.55%;
+    top: 54.22%;
+  }
+  .waypoint:nth-child(4) {
     left: 81.2%;
     top: 48.22%;
   }
@@ -765,9 +779,6 @@
   }
   .card-inner .contact-links svg {
     width: 16px;
-  }
-  .waypoint:nth-child(3) span {
-    right: 0;
   }
 }
 .highlights a span {
@@ -818,7 +829,7 @@
   }
 }
 @media (max-width: 620px) {
-  .waypoint:nth-child(3) span {
+  .waypoint:last-child span {
     right: 0;
   }
   .waypoint:first-child span {
@@ -857,8 +868,8 @@
     min-height: 390px;
   }
   .quicklinks a {
-    font-size: 14px;
-    letter-spacing: 0.04em;
+    font-size: clamp(11px, 3.38vw, 14px);
+    letter-spacing: 0.025em;
   }
   .quicklinks {
     min-height: 52px;
@@ -870,9 +881,6 @@
   }
   .scene-title {
     font-size: 29px;
-  }
-  .quicklinks a {
-    font-size: 12px;
   }
   .menu-under {
     gap: 8px 12px;
@@ -925,8 +933,8 @@
     align-items: center;
     gap: 6px;
     min-height: 44px;
-    padding: 0 !important;
-    font-size: 13px;
+    font-size: clamp(11px, 2.3vw, 13px);
+    white-space: nowrap;
   }
   .quicklinks a span {
     font-size: 11px;

@@ -48,10 +48,11 @@ test('Local assets, no external scripts, complete share metadata at a Pages subp
   for (const contact of [phone, 'mailto:' + data.person.email, data.person.linkedin]) {
     assert.equal(links.filter((href) => href === contact).length, 2);
   }
-  assert.deepEqual(
-    links.filter((href) => href.includes('github.com/')),
-    ['https://github.com/alangogoro?tab=repositories']
-  );
+  assert.equal(data.person.github, 'https://github.com/alangogoro');
+  assert.deepEqual(links.filter((href) => href.includes('github.com/')), [data.person.github]);
+  const outsideDialLinks = html.replaceAll('href="' + phone + '"', '');
+  assert.ok(!outsideDialLinks.includes(data.person.phone));
+  assert.ok(!outsideDialLinks.includes(phone.slice(4)));
 });
 
 test('All public copy, proficiency evidence and destinations are present without Javascript', () => {
@@ -64,8 +65,13 @@ test('All public copy, proficiency evidence and destinations are present without
       for (const [k, v] of Object.entries(tree)) verify(v, k);
     }
   }
-  const { skills, ...rest } = data;
-  verify(rest);
+  // Phone numbers belong only in the two tel: destinations checked above.
+  const {
+    skills,
+    person: { phone, ...publicPerson },
+    ...rest
+  } = data;
+  verify({ ...rest, person: publicPerson });
   verify(skills.intro);
   verify(skills.badges);
   for (const { title, rows } of skills.groups) {
@@ -86,7 +92,14 @@ test('Static alternatives and links survive on a Pages subpath', () => {
   assert.ok(assets.includes('./assets/hero.webp') && assets.includes('./assets/portrait.webp'));
   for (const path of assets) assert.ok(existsSync('dist/' + path), path);
   const ids = matches(/data-slide="([^"]+)"/g);
-  assert.deepEqual(ids, ['onmind', 'tabletop', 'ai-bag']);
+  assert.deepEqual(ids, ['onmind', 'tabletop', 'ai-bag', 'talkmate']);
+  assert.deepEqual(data.featured.map((f) => f.id), ids);
+  for (const { name } of [...data.career.projects, ...data.career.jobs.flatMap((job) => job.items)]) {
+    assert.match(name, /^[A-Za-z][A-Za-z0-9 .-]*$/);
+  }
+  assert.deepEqual(matches(/<article class="slide"[^>]*aria-label="([^"]+)"/g), [
+    'OnMind', 'Tabletop TW', 'AI-Bag', 'TalkMate',
+  ]);
   for (const id of ids) {
     assert.ok(html.includes('id="work/' + id + '"'));
     assert.ok(html.includes('id="case-' + id + '"'));

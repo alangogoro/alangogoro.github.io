@@ -55,18 +55,23 @@ try {
   await el('.terrain.ready').waitFor();
   await p.setViewportSize({ width: 568, height: 320 });
   await settle();
-  for (const link of await el('.quicklinks a').all()) {
+  const quicklinks = el('.quicklinks a');
+  assert.deepEqual(
+    await quicklinks.evaluateAll((links) => links.map((link) => link.hash)),
+    ['#work/onmind', '#work/tabletop', '#work/ai-bag', '#work/talkmate']
+  );
+  for (const link of await quicklinks.all()) {
     const b = await link.boundingBox();
     assert.ok(b.y + b.height <= 321, JSON.stringify(b));
   }
-  await el('.quicklinks a').last().tap();
-  await el('[data-art=ai-bag] canvas').waitFor();
+  await quicklinks.last().tap();
+  await el('[data-art=talkmate] canvas').waitFor();
   await el('#mast .nav-toggle').tap();
   await el('#menu a[href="#skills"]').tap();
   await p.setViewportSize({ width: 320, height: 568 });
   await p.goBack();
   await p.waitForFunction(() => Math.abs(document.getElementById('work').getBoundingClientRect().top) < 3);
-  assert.equal(await el('.slide:visible').getAttribute('data-slide'), 'ai-bag');
+  assert.equal(await el('.slide:visible').getAttribute('data-slide'), 'talkmate');
   await el('#mast .logo').tap();
   await p.emulateMedia({ reducedMotion: 'reduce' });
   await settle();

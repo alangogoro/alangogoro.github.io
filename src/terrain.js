@@ -215,7 +215,7 @@ function survey(mobile) {
   return { points, lines, nodes, calibrate, peakDepth };
 }
 
-// Keep all three hit targets, the light trail and the WebGL scene in the same camera.
+// Keep the project hit targets, the light trail and the WebGL scene in the same camera.
 const route = [
   [416, 791],
   [517, 747],
@@ -242,7 +242,7 @@ const route = [
   [1213, 445],
   summit,
 ];
-const stops = [0, 12, 23];
+const stops = [0, 12, 19, 23];
 
 // Follow the actual Bézier control points, not a pre-timed pan. The lateral
 // correction is the difference from the straight chord joining the endpoints.

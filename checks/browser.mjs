@@ -8,7 +8,7 @@ import { PNG } from 'pngjs';
 const site = 'http://127.0.0.1:' + (process.env.PORT || 4173) + '/';
 const data = JSON.parse(readFileSync('content.zh-TW.json', 'utf8'));
 const entries = [...data.career.jobs, ...data.career.jobs.flatMap((j) => j.items), ...data.career.projects];
-const cases = ['onmind', 'tabletop', 'ai-bag'];
+const cases = ['onmind', 'tabletop', 'ai-bag', 'talkmate'];
 const widths = [
   [320, 568],
   [568, 320],
@@ -41,6 +41,18 @@ async function validate(name) {
       if (m.type() === 'error' || /Static (terrain|project)/.test(m.text())) errors.push(m.text());
     });
     const one = (sel) => p.locator(sel);
+    const checkPhone = async (container) => {
+      const link = one(container + ' .contact-links a[href^="tel:"]');
+      assert.equal(await link.count(), 1);
+      assert.equal(await link.getAttribute('href'), 'tel:' + data.person.phone.replaceAll('-', ''));
+      const label = await link.getAttribute('aria-label');
+      assert.match(label, /電話|致電|撥打/);
+      assert.doesNotMatch(label, /\p{N}/u);
+      assert.ok(await link.and(p.getByRole('link', { name: label, exact: true })).isVisible());
+      assert.equal((await link.textContent()).trim(), '');
+      assert.ok(await link.locator('svg:only-child').isVisible());
+      assert.equal(await link.locator('use').getAttribute('href'), '#i-phone');
+    };
     const raf = () =>
       p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
     const hash = async (value) => {
@@ -66,7 +78,21 @@ async function validate(name) {
       assert.equal(issue, null, label + ' overflow ' + issue);
     };
     await p.goto(site);
+    await p.reload();
     await p.evaluate(() => document.fonts.ready);
+    const mark = one('#mast .logo img');
+    assert.ok(await mark.isVisible());
+    assert.equal(await mark.getAttribute('src'), './assets/icon.svg');
+    assert.ok(await mark.evaluate((img) => img.complete && img.naturalWidth > 0));
+    assert.equal(await one('.flowtext').first().textContent(), data.home.summary);
+    await checkPhone('#base');
+    for (const selector of ['.quicklinks a', '.waypoint', '.work-index a[href^="#work/"]', '.highlights a']) {
+      assert.deepEqual(
+        await one(selector).evaluateAll((links) => links.map((link) => link.hash)),
+        cases.map((id) => '#work/' + id),
+        selector
+      );
+    }
     await one('.terrain.ready').waitFor();
     const key = async (k) => p.keyboard.press(k);
     const loc = () => p.evaluate(() => document.querySelector('.road path').getAttribute('d'));
@@ -92,11 +118,24 @@ async function validate(name) {
     await one('.quicklinks a').first().click();
     for (const id of cases) {
       const active = one('.slide:not([hidden])');
+      const item = entries.find((entry) => entry.id === id);
+      const facts = data.featured.find((entry) => entry.id === id).facts.flat();
       assert.equal(await active.getAttribute('data-slide'), id);
+      assert.equal(await active.locator('h3').textContent(), item.name);
+      assert.deepEqual(await active.locator('.fact-row :is(dt, dd)').allTextContents(), facts);
+      const poster = await active.locator('.art-piece').evaluate(async (el) => {
+        const img = new Image();
+        img.src = getComputedStyle(el).backgroundImage.slice(5, -2);
+        await img.decode();
+        return [new URL(img.src).pathname.split('/').pop(), img.naturalWidth, img.naturalHeight];
+      });
+      assert.deepEqual(poster, [(id === 'ai-bag' ? 'bag' : id) + '.webp', 1254, 1254]);
       await active.locator('canvas').waitFor();
       assert.equal(await one('.slide canvas').count(), 1);
       await active.locator('button').click();
       await one('#case-' + id + '[open]').waitFor();
+      assert.deepEqual(await one('dialog[open] .fact-row :is(dt, dd)').allTextContents(), facts);
+      assert.equal(await one('dialog[open] .case-end a').getAttribute('href'), '#career/' + id);
       await key('Shift+Tab');
       assert.ok(
         await p.evaluate(
@@ -107,9 +146,11 @@ async function validate(name) {
       await one('dialog[open]').waitFor({ state: 'detached' });
       await one('[data-step="1"]').click();
     }
+    assert.equal(await one('.slide:not([hidden])').getAttribute('data-slide'), cases[0]);
     await p.goBack();
     await raf();
-    assert.equal(await one('.slide:not([hidden])').getAttribute('data-slide'), 'ai-bag');
+    const lastCase = cases.at(-1);
+    assert.equal(await one('.slide:not([hidden])').getAttribute('data-slide'), lastCase);
     // Playwright may scroll the CTA into view before the click, especially at
     // the end of an entrance transition. Compare against the actual departure.
     await one('.slide:not([hidden]) .linkline a').evaluate((el) =>
@@ -122,7 +163,7 @@ async function validate(name) {
       )
     );
     await one('.slide:not([hidden]) .linkline a').click();
-    assert.ok(await one('[data-entry="ai-bag"]').isVisible());
+    assert.ok(await one('[data-entry="' + lastCase + '"]').isVisible());
     await one('.nav-toggle').click();
     await one('#menu [data-motion]').click();
     await key('Escape');
@@ -138,11 +179,12 @@ async function validate(name) {
     await one('.nav-toggle').click();
     await one('#menu [data-motion]').click();
     await key('Escape');
-    assert.equal(await one('.slide:not([hidden])').getAttribute('data-slide'), 'ai-bag');
+    assert.equal(await one('.slide:not([hidden])').getAttribute('data-slide'), lastCase);
     console.log(name, 'sculptures, dialogs, history');
     await one('#mast .nav-toggle').click();
     await one('#menu .contact-btn').click();
     await one('.qr-code svg').waitFor();
+    await checkPhone('#card');
     const qr = PNG.sync.read(await one('.qr-code').screenshot({ animations: 'disabled' }));
     assert.equal(jsQR(new Uint8ClampedArray(qr.data), qr.width, qr.height)?.data, site);
     await p.evaluate(() =>
@@ -212,9 +254,7 @@ async function validate(name) {
       await p.setViewportSize({ width, height });
       for (const h of [
         'home',
-        'work/tabletop',
-        'work/ai-bag',
-        'work/onmind',
+        ...cases.map((id) => 'work/' + id),
         'career',
         'career/projects',
         'career/education',
@@ -233,10 +273,8 @@ async function validate(name) {
         await noOverflow('skills ' + width + ' ' + i);
         assert.equal(await one('.skills-panel[aria-hidden=false]').getAttribute('id'), 'skills-panel-' + i);
       }
-      for (const dialog of ['card', 'menu', 'case-tabletop', 'case-ai-bag', 'case-onmind']) {
-        if (dialog === 'case-tabletop') await hash('work/tabletop');
-        if (dialog === 'case-ai-bag') await hash('work/ai-bag');
-        if (dialog === 'case-onmind') await hash('work/onmind');
+      for (const dialog of ['card', 'menu', ...cases.map((id) => 'case-' + id)]) {
+        if (dialog.startsWith('case-')) await hash('work/' + dialog.slice(5));
         await one('[data-dialog="' + dialog + '"]')
           .first()
           .evaluate((t) => t.click());

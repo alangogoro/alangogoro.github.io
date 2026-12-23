@@ -5,14 +5,18 @@
     "portrait": "陳立倫的照片",
     "phone": "0933-309-100",
     "email": "cayne9160@gmail.com",
-    "github": "https://github.com/alangogoro?tab=repositories",
+    "github": "https://github.com/alangogoro",
     "linkedin": "https://www.linkedin.com/in/alan-chen-78b769197/"
   },
   "meta": {
-    "title": "陳立倫 Alan Chen｜AI Agent 應用與 iOS 作品集",
-    "description": "從 AI-Bag 上架到心上 OnMind 部署，陳立倫分享 iOS 產品、RAG 推薦與即時語音主持的實作經驗，以及如何用真實樣本決定模型與流程。"
+    "title": "陳立倫 Alan Chen｜AI Agent 應用開發與 iOS 產品",
+    "description": "陳立倫的 AI 與 iOS 作品集。獨立開發並部署 OnMind，在 Tabletop TW 負責 RAG 推薦與即時語音主持，主導 AI-Bag 的 iOS 開發與上架，並負責 TalkMate 的即時通訊與音視訊通話。"
   },
-  "nav": { "home": "首頁", "career": "職涯歷程", "skills": "技術版圖" },
+  "nav": {
+    "home": "首頁",
+    "career": "職涯歷程",
+    "skills": "技術版圖"
+  },
   "ui": {
     "skip": "跳到主要內容",
     "main": "主要導覽",
@@ -57,130 +61,161 @@
     "return": "回到頁首"
   },
   "home": {
-    "keywords": "AI Agent 應用開發 • App 從零到上架 • 中日英三語",
-    "summary": "2026 年，我獨立開發並上線 AI 人際助理「心上 OnMind」，在團隊專題「遊任有娛」主責 RAG 推薦 Agent 與即時語音主持。我先區分哪些工作交給模型判斷、哪些由程式固定執行、哪些要由人覆核，再用真實樣本比較品質、延遲與費用。從 2020 年起開發 iOS 產品，曾主導 AI 教育 App 從零到上架。",
+    "roleLabel": "AI Agent 應用與 iOS 開發",
+    "keywords": "AI Agent 應用開發 • iOS 產品開發 • 中、英、日三語",
+    "summary": "2026 年，我完成 338 小時的 AI 應用培訓，獨立開發並部署 AI 人際助理 OnMind，並在 4 人團隊專題 Tabletop TW 中主責 RAG 推薦 Agent 與即時語音主持。我從 2020 年起開發 iOS 產品，曾主導 AI 教育 App「AI-Bag」從架構設計到上架，也負責 TalkMate 的即時通訊與音視訊通話。",
     "metrics": [
-      { "icon": "download", "value": "5,000+", "label": "累計下載", "source": "AI-Bag｜iPad App" },
-      { "icon": "activity", "value": "98.2%", "label": "Crash-free", "source": "AI-Bag｜穩定性" },
       {
-        "icon": "wallet",
-        "approx": "約",
-        "value": "US$3–6",
-        "label": "LLM 月費估算",
-        "source": "OnMind｜每月 3,000 次呼叫"
+        "icon": "flask-conical",
+        "value": "832",
+        "label": "項自動化測試",
+        "source": "OnMind｜本機全數通過"
       },
       {
-        "icon": "audio-lines",
-        "approx": "約",
-        "value": "1/13",
-        "label": "即時語音輸出費用",
-        "source": "遊任有娛｜Qwen Flash 相較於 Plus"
+        "icon": "book-open",
+        "value": "80",
+        "label": "篇中英文桌遊心得",
+        "source": "Tabletop TW｜切成 128 段"
+      },
+      {
+        "icon": "download",
+        "value": "5,000+",
+        "label": "累計下載次數",
+        "source": "AI-Bag｜iPad App"
+      },
+      {
+        "icon": "phone",
+        "value": "+40%",
+        "label": "通話使用率",
+        "source": "TalkMate｜兩個月內"
       }
     ],
     "strengths": [
       {
         "icon": "workflow",
-        "title": "模型判斷、程式執行、人來覆核",
-        "body": "模型決定何時追問，程式排定桌遊推薦順序。OnMind 則等使用者勾選確認後，才把資料寫入人物卡。",
+        "title": "分清模型判斷與人工覆核的範圍",
+        "body": "在 Tabletop TW，模型決定何時追問，程式依條件和偏好排出推薦順序。在 OnMind，使用者勾選確認後，系統才把擷取的資料寫入人物卡。",
         "links": ["tabletop", "onmind"]
       },
       {
         "icon": "flask-conical",
-        "title": "先量測再定案",
-        "body": "用 16 張真實名片、12 段真人錄音檢查辨識與欄位擷取結果。選擇語音主持模型時，先比較試聽效果、回應時間與費用。",
+        "title": "用真實樣本驗證模型選擇",
+        "body": "我用 16 張真實名片和 12 段真人錄音，分開檢查辨識與欄位擷取的錯誤。挑選語音主持模型時，我也比較了音色、語速、回應時間與費用。",
         "links": ["onmind", "tabletop"]
       },
       {
         "icon": "package-check",
-        "title": "從 App 上架到 AI 服務部署",
-        "body": "主導 AI-Bag 的 iOS 端從零到上架，用 Crashlytics 追蹤 TalkMate 的穩定性，並將 OnMind 部署到 Azure。",
-        "links": ["sanbyte", "cf", "onmind"]
+        "title": "從架構設計到上架與維運",
+        "body": "我主導 AI-Bag 的 iOS 架構設計和版本上架，用 Crashlytics 追蹤 TalkMate 的異常，也將 OnMind 部署到 Azure Container Apps。",
+        "links": ["ai-bag", "talkmate", "onmind"]
       },
       {
         "icon": "languages",
-        "title": "需求轉譯與三語溝通",
-        "body": "把需求寫成規格、驗收情境與架構決策紀錄（ADR）。能用中文、日文與英文溝通，曾直接用英文和海外廠商協調技術需求。",
-        "links": ["harness", "cf", "sanbyte"]
+        "title": "釐清需求與跨語言協作",
+        "body": "我把需求寫成規格和驗收情境，並記錄架構決策的依據。具備中、英、日三語溝通能力，曾直接用英文和海外設備商協調技術需求。",
+        "links": ["harness", "cf"]
       }
     ]
   },
   "featured": [
     {
-      "id": "tabletop",
-      "category": "RAG 與語音 Agent",
-      "badge": "4 人團隊專題",
-      "lead": "推薦順序由程式排定，主持流程交給 LangGraph。",
-      "bullets": [
-        "用 SQL 篩選人數、時長與年齡，再用 pgvector 比對偏好，以 RRF 合併名次。讓模型依序說明理由，由程式剔除無效引用。",
-        "用 13 個節點管理遊戲流程與整局記憶，讓語音模型透過 8 個工具查規則、送指令或轉交難題。"
-      ],
-      "facts": [
-        ["心得資料", "80 篇／128 段"],
-        ["人工審核", "30 個標籤"],
-        ["語音輸出費用", "約為 Plus 的 1/13"]
-      ],
-      "problem": "試聽時，語音模型被打斷後會編造內容，有時還會跳到下一個遊戲階段。12 句閒聊中，模型誤呼叫了 7 次流程指令。",
-      "solution": "改由 LangGraph 管理階段與記憶，一般流程指令由程式整句核對。結束指令容易漏聽，單獨交給模型判斷，並限制字數、排除問句。調整後未重測閒聊誤觸率。",
-      "steps": [
-        "將聲音經由後端轉送給 Qwen，讓程式另外處理遊戲事件，避免通話被打斷時連帶改變流程。",
-        "沿用組員的規則檢索，新增只取回規則片段的做法。查不到時念出固定回覆，難題再轉交 Azure 文字模型。",
-        "比較 Flash 與 Plus 的音色和語速，試聽時聽不出差異，因此選用 Flash。語音輸出費用約為 Plus 的 1/13。"
-      ],
-      "highlight": "主責 RAG 推薦 Agent 與語音主持，以 LangGraph 管理主持流程。"
-    },
-    {
       "id": "onmind",
       "category": "LLM 應用",
       "badge": "個人專題",
-      "lead": "用真實樣本選擇輸出格式，讓使用者決定哪些資料可以寫入。",
+      "lead": "拜訪客戶前，從今天的行程打開人物卡，回顧上次聊了什麼。",
       "bullets": [
-        "用 16 張真實名片測試文字辨識（OCR），只錯 1 字。檢查後發現，錯誤主要出在模型把文字拆成欄位的步驟。",
+        "可打字、錄音或拍名片建卡。AI 從語音或名片擷取資料，使用者勾選後才寫入。",
         "串接 Google 日曆列出當天的拜訪對象，讓模型根據人物卡整理前情提要與交流建議。"
       ],
       "facts": [
+        ["真實名片", "16 張"],
         ["真人錄音", "12 段"],
-        ["編造欄位", "3/24 → 0/36"],
-        ["LLM 月費估算", "約 US$3–6"]
+        ["本機自動化測試", "832 項通過"]
       ],
-      "problem": "原先打算用 strict JSON schema 限制輸出格式，但以真人錄音測試時，24 次擷取中有 3 次填入了錄音裡沒提到的資料。",
-      "solution": "保留同一個模型，將輸出格式改成 json_object，另做 36 次擷取，都沒有出現編造欄位的情形。為了讓使用者能核對內容，仍保留逐項勾選的確認畫面。",
+      "problem": "用真人錄音測試原型時，我發現即使以 strict JSON schema 限制輸出格式，模型在 24 次擷取中仍有 3 次填入錄音沒提到的資料。",
+      "solution": "我讓同一個模型改用 json_object 輸出，另測 36 次，這批樣本沒有出現編造欄位的情形。確認畫面仍保留逐項勾選，並標出語氣不確定的內容。",
       "steps": [
-        "區分文字辨識與欄位擷取的錯誤，分別檢查名片原文、錄音內容與模型填入的欄位。",
-        "在確認畫面標出語氣不確定的資訊。讓模型提出交情升溫的理由，是否調整關係由使用者決定。",
-        "依實測的 token 用量，以每月呼叫 3,000 次估算 LLM 費用，未計入語音服務與 Container Registry。"
+        "逐張比對 16 張名片的原文、OCR 結果和人物卡欄位。OCR 只錯 1 個字，錯誤主要發生在模型擷取欄位時。",
+        "只讓模型讀取指定欄位。模型可以提出調整關係等級的理由，最後由使用者決定。",
+        "將服務部署到 Azure Container Apps。依實測用量估算，每月呼叫 3,000 次的 LLM 費用約為 US$3–6，未計入語音服務與 Container Registry。"
       ],
       "highlight": "獨立開發 AI 人際助理，部署至 Azure。"
+    },
+    {
+      "id": "tabletop",
+      "category": "RAG 與語音 Agent",
+      "badge": "4 人團隊專題",
+      "lead": "依玩家人數、時間和偏好推薦桌遊，開局後由 AI 語音主持帶領流程。",
+      "bullets": [
+        "用 SQL 篩選人數、時長與年齡，以 pgvector 比對偏好，再用 RRF 合併排名。模型按順序說明理由，並引用玩家心得。",
+        "LangGraph 管理整局進度。語音模型透過 8 個工具查規則、送出指令或轉交難題。"
+      ],
+      "facts": [
+        ["桌遊心得", "80 篇／128 段"],
+        ["人工審核標籤", "30 個"],
+        ["主持流程", "13 個節點"]
+      ],
+      "problem": "試聽語音主持原型時，模型被打斷後會編造內容，甚至自行跳到下一個階段。測試的 12 句閒聊中，有 7 句誤觸流程指令。",
+      "solution": "我改用 LangGraph 管理遊戲階段和記憶，由程式整句核對一般流程指令。只有容易漏聽的結束指令交給模型判斷，並限制字數、排除問句。調整後未重測閒聊誤觸率。",
+      "steps": [
+        "推薦 Agent 依對話決定要追問還是查詢。程式固定排序並檢查引用，另用 10 題、20 輪對話評估推薦結果。",
+        "語音主持沿用組員的規則檢索服務。我新增只取回規則片段的查詢方式，查不到時播報固定回覆，難題交給 Azure 文字模型。",
+        "試聽時，我聽不出 Flash 和 Plus 在音色與語速上的差異，因此選用 Qwen Flash，語音輸出費用約為 Plus 的 1/13。"
+      ],
+      "highlight": "主責 RAG 推薦與即時語音主持。"
     },
     {
       "id": "ai-bag",
       "category": "iOS 產品",
       "badge": "三貝德數位文創",
-      "lead": "用同一套程式碼支援三個版本，將小學版與國高中版上架 App Store。",
+      "lead": "一套 Swift 程式碼支援三個版本，小學版與國高中版都在 App Store 上架。",
       "bullets": [
-        "用 Azure Speech 建置語音喚醒與辨識，以 Swift Actor 協調喚醒、錄音與 AI 對話對麥克風的使用。",
-        "整合既有的回呼函式與 async/await，統一 80+ 個 API 端點的非同步呼叫方式。"
+        "學生可以用語音喚醒 AI 夥伴。我用 Azure Speech 辨識語音，並在 iPad 上逐段顯示後端傳回的 AI 回覆。",
+        "用 Swift Actor 協調語音喚醒、錄音和 AI 對話對麥克風的使用，錄音結束後還原音訊設定。"
       ],
       "facts": [
         ["累計下載", "5,000+"],
-        ["App Store 評分", "4.6"],
-        ["Crash-free", "98.2%"]
+        ["App Store 評分", "4.6 星"],
+        ["Crash-free Rate", "98.2%"]
       ],
-      "contribution": "主導 AI-Bag 的 iOS 端從零到上架，負責學習流程、影音教材、AI 解惑與學習分析。後端串接 OpenAI API，App 只呼叫後端，由我實作語音輸入與 AI 回覆的串流顯示。",
+      "contribution": "我主導 AI-Bag 的 iOS 架構設計、開發與上架，負責學習流程、影音教材、AI 解惑和學習分析。後端負責呼叫 OpenAI API，我在 App 端實作語音輸入與回覆的串流顯示。",
       "steps": [
-        "用 MVVM-C 拆分頁面與導覽邏輯，以 Combine 和 Swift Concurrency 處理字典搜尋、影片播放與載入狀態。",
-        "建立 WKWebView 與原生頁面的雙向溝通，讓解惑文章能顯示數學公式，並在網頁與 App 之間切換。",
-        "用編譯旗標切換小學版與國高中版，以 xcconfig 管理開發、測試與正式環境。另為特定使用者提供教育版。"
+        "採用 MVVM-C 分開管理畫面和導覽，透過 Combine 處理搜尋、影片播放與載入狀態。",
+        "將既有回呼函式接到 async/await，統一 80 多個 API 端點的非同步呼叫方式。",
+        "建立 WKWebView 和原生畫面的雙向溝通，支援含數學公式的解惑文章，並讓學生從練習題開啟對應影片。"
       ],
-      "highlight": "iPad App 從零到上架，下載 5,000+。"
+      "highlight": "主導 iPad App 上架，下載 5,000+。"
+    },
+    {
+      "id": "talkmate",
+      "category": "iOS 產品",
+      "badge": "全富數位",
+      "lead": "使用者可以傳送文字與語音訊息，也能在視訊通話中互動、送禮。",
+      "bullets": [
+        "用 WebRTC 建置語音與視訊通話，以 WebSocket 傳遞訊息和通話訊號。通話使用率在兩個月內提升 40%。",
+        "斷線時以 Realm 暫存通話與購買紀錄，恢復連線後補送，避免遺漏計費資料。"
+      ],
+      "facts": [
+        ["兩個月內通話使用率", "提升 40%"],
+        ["啟動 API 等待時間", "縮短 74%"],
+        ["音視訊通話", "WebRTC"]
+      ],
+      "contribution": "我負責 iOS 端的即時通訊、語音與視訊通話、聊天室和付費互動，與 Android、後端及設計團隊核對跨平台規格，並用英文和海外設備商協調技術需求。",
+      "steps": [
+        "以 Starscream 維護 WebSocket 長連線，處理非預期斷線，以及 App 切換前後景時的重新連線。",
+        "用 Combine 同步通話計時、點數餘額和打賞事件，限制重複扣款請求，處理通話狀態與媒體串流不同步的問題。",
+        "以 GCD 調整 App 初始啟動時的 API 請求排程，讓 API 等待時間縮短 74%。透過 Firebase Analytics 和 Crashlytics 追蹤使用情形與異常。"
+      ],
+      "highlight": "通話使用率在兩個月內提升 40%。"
     }
   ],
   "career": {
-    "intro": "從社群通訊、VPN 與教育 App，到人際助理、桌遊推薦與即時語音主持。",
+    "intro": "2020 年起開發 iOS 產品，從即時通訊到 AI 教育。2026 年完成 338 小時培訓，轉向 AI Agent 應用開發。",
     "jobs": [
       {
         "id": "sanbyte",
         "short": "三貝德",
-        "company": "三貝德數位文創",
+        "company": "三貝德數位文創股份有限公司",
         "position": "Senior iOS Engineer",
         "period": "2025.01 – 2026.01",
         "duration": "1 年 1 個月",
@@ -188,13 +223,13 @@
           {
             "id": "ai-bag",
             "name": "AI-Bag",
-            "context": "AI 教育 iPad App",
-            "body": "主導 iOS 端從零到上架，以同一套程式碼支援小學版、國高中版與教育版。AI-Bag 累計下載 5,000+，App Store 評分 4.6，Crash-free 98.2%。",
+            "context": "數位教材與 AI 解惑 iPad App",
+            "body": "我主導 iOS 端的架構設計、開發與上架，用同一套 Swift 程式碼支援小學版、國高中版和教育版。產品累計下載 5,000 次以上，App Store 評分 4.6 星，Crash-free Rate 為 98.2%。",
             "bullets": [
-              "與 PM、後端、設計及 QA 釐清教材和測驗需求，確認 API 規格與上線驗收項目。",
-              "串接 Azure Speech 處理語音喚醒與辨識，以 Swift Actor 管理麥克風。由後端呼叫 OpenAI API，App 負責串流顯示回覆。",
-              "用 async/await 統一 80+ 個 API 端點的呼叫方式，以 Combine 處理搜尋、播放及載入狀態。",
-              "整合 WKWebView 與原生頁面，支援數學公式、解惑文章與跨頁導覽。"
+              "用 Azure Speech 實作語音喚醒和辨識，以 Swift Actor 協調喚醒、錄音和對話時的麥克風使用。後端呼叫 OpenAI API 產生回覆，App 逐段顯示。",
+              "為了讓語音辨識結束後能切回藍牙裝置，我在錄音前記錄 AVAudioSession 設定，錄音結束時還原音訊輸出。",
+              "用 Combine 管理教材搜尋、影片播放和載入狀態，並以 async/await 統一 80 多個 API 端點的呼叫方式。",
+              "讓 WKWebView 和原生畫面雙向傳遞資料，支援數學公式與教材下載，學生可從練習題直接開啟對應的教學影片。"
             ],
             "tech": ["Swift", "UIKit", "MVVM-C", "Swift Concurrency", "Azure Speech", "Combine", "WKWebView"],
             "store": "https://apps.apple.com/tw/app/id6747881918"
@@ -210,31 +245,31 @@
           {
             "id": "tasker",
             "name": "Tasker",
-            "context": "案件媒合 App",
+            "context": "人才媒合平台 · 2024.06 – 2024.09",
             "bullets": [
-              "用 Clean Architecture 拆分案件搜尋、分類與預算篩選，透過 Moya 統一查詢參數與請求格式。",
-              "同步推薦與最新案件兩份清單的收藏狀態，讓列表和詳情頁顯示一致。",
-              "串接第三方登入，依使用者的帳號狀態導向綁定或註冊流程。"
+              "以 Clean Architecture 將案件搜尋、分類和預算篩選規則與畫面分開，用 Moya 統一處理查詢參數與 API 錯誤。",
+              "同步推薦案件、最新案件與詳情頁的收藏狀態，讓使用者在任一頁取消收藏後，其他頁面也跟著更新。",
+              "串接 Apple ID 與 Facebook 登入。使用者完成驗證後，依帳號狀態引導他們綁定既有帳號或註冊。"
             ],
             "tech": ["Clean Architecture", "Coordinator", "Moya", "SnapKit", "Fastlane"]
           },
           {
             "id": "oportal",
-            "name": "OPortal",
-            "context": "VPN App",
+            "name": "OPortal VPN",
+            "context": "VPN 連線與訂閱 · 2024.02 – 2024.05",
             "bullets": [
-              "用 NetworkExtension 整合 Rust 函式庫，處理主程式與擴充功能之間的設定傳遞及 VPN 連線狀態。",
-              "量測各節點的延遲，依結果排列線路，讓使用者選擇連線節點。",
-              "串接 StoreKit 訂閱與網頁支付流程，追蹤訂單並顯示會籍狀態。"
+              "維護 NetworkExtension 的 VPN 連線流程，整合以 Rust 開發的 Leaf 函式庫，透過 App Group 在主程式與擴充功能之間共享設定。",
+              "用 SwiftyPing 量測節點延遲，依結果排列可用線路。使用者能設定偏好線路，並查看當天剩餘的連線時間。",
+              "整合 StoreKit 訂閱與網頁付款，處理商品查詢、訂單狀態和會員方案顯示。"
             ],
-            "tech": ["NetworkExtension", "Rust FFI", "StoreKit", "WKWebView", "SwiftyPing"]
+            "tech": ["NetworkExtension", "Leaf（Rust／C FFI）", "StoreKit", "WKWebView", "SwiftyPing"]
           }
         ]
       },
       {
         "id": "cf",
         "short": "全富數位",
-        "company": "全富數位",
+        "company": "全富數位有限公司",
         "position": "iOS App Developer",
         "period": "2020.10 – 2023.10",
         "duration": "3 年 1 個月",
@@ -242,28 +277,32 @@
           {
             "id": "talkmate",
             "name": "TalkMate",
-            "context": "社群通訊 App",
-            "body": "負責即時訊息、音視訊通話與付費互動，以英文和海外廠商協調技術需求，並與 Android、後端及設計團隊核對跨平台規格。",
+            "context": "即時通訊與社群互動",
+            "body": "我負責 iOS 端的即時訊息、語音與視訊通話及付費互動，與 Android、後端和設計團隊核對跨平台規格，也以英文和海外設備商協調技術需求。",
             "bullets": [
-              "建置 WebRTC 音視訊通話，以 WebSocket 處理訊息與斷線重連，通話使用率在 2 個月內提升 39%。",
-              "用 Realm 暫存通話與購買紀錄，恢復連線後補送，避免斷線造成計費紀錄遺失。",
-              "用 GCD 調整啟動時的非同步流程，將啟動 API 等待時間縮短 74%，並用 Crashlytics 追蹤穩定性。"
+              "以 WebRTC 建置語音和視訊通話，用 WebSocket 傳遞聊天訊息與通話訊號。產品通話使用率在兩個月內提升 40%。",
+              "以 Combine 同步通話狀態、點數餘額和打賞事件。斷線時用 Realm 暫存通話與購買紀錄，恢復連線後補送，避免遺漏計費資料。",
+              "用 GCD 調整 App 啟動時的 API 請求排程，將初始啟動的 API 等待時間縮短 74%，並以 Firebase Crashlytics 追蹤異常。"
             ],
-            "tech": ["WebRTC", "WebSocket", "Combine", "Realm", "GCD", "Crashlytics"],
+            "tech": ["WebRTC", "WebSocket", "Combine", "Realm", "GCD", "Firebase Crashlytics"],
             "store": "https://apps.apple.com/tw/app/id1563126232"
           },
           {
             "id": "horo",
-            "name": "Horo Friends",
-            "context": "星座社群 App",
-            "bullets": ["整合多種註冊與登入方式，開發首頁、討論板、匿名討論與回文預覽。"],
-            "tech": ["Firebase Authentication", "REST API"]
+            "name": "HoroFriends",
+            "context": "星座討論與社群互動",
+            "bullets": [
+              "整合多種註冊及登入方式，開發首頁、討論板、匿名討論和回文預覽功能，並用 Google Tag Manager 追蹤使用情形。"
+            ],
+            "tech": ["Firebase Authentication", "RESTful API"]
           },
           {
             "id": "talkmate-center",
             "name": "TalkMate Center",
-            "context": "內部登入工具",
-            "bullets": ["建立動態訊息列表，透過 Deep Link 讓使用者一鍵登入 TalkMate 查看聊天紀錄。"],
+            "context": "內部訊息與登入工具",
+            "bullets": [
+              "開發能動態更新的訊息列表，透過 Deep Link 讓內部人員一鍵登入 TalkMate 查看聊天紀錄。"
+            ],
             "tech": ["Deep Link", "UITableView Diffable DataSource"]
           }
         ]
@@ -272,17 +311,17 @@
     "projects": [
       {
         "id": "onmind",
-        "name": "心上 OnMind",
-        "context": "AI 人際助理",
+        "name": "OnMind",
+        "context": "AI 人脈管理助手與數位名片夾",
         "period": "2026.10",
-        "role": "養成班個人專題，獨立開發、驗收並部署至 Azure",
-        "body": "為了減少業務拜訪前整理資料的時間，我把人物卡和 Google 日曆連在一起。使用者可以打字、錄音或拍名片，拜訪前再從當天行程查看對象、前情提要與交流建議。",
+        "role": "個人專題，獨立負責需求、規格、驗收與部署",
+        "body": "業務拜訪客戶前，可以從 Google 日曆的當日行程找到人物卡，回顧過往互動與 AI 整理的交流建議。系統只在比對時讀取行程，不留存日曆內容。",
         "bullets": [
-          "用 Web Speech API 顯示即時字幕，錄音結束後交給 Azure Speech 正式辨識。語音與名片擷取出的欄位都要經使用者勾選才寫入。",
-          "以 16 張真實名片與 12 段真人錄音比較辨識和擷取結果。在真人錄音的欄位擷取實測中，改用 json_object 後，編造欄位的情形從 3/24 降到 0/36。",
-          "將交情升溫的判斷改成辨認具體事件，由模型提出理由、使用者決定。20 個案例中有 19 個連續 3 次都判斷正確。",
-          "限制查詢只能讀取本人的資料，只讓模型讀取允許的欄位，錯誤紀錄只保留類型與路由。",
-          "用 Dockerfile 建置映像檔，手動部署至 Azure Container Apps，上線後驗證主要功能。"
+          "使用者可以打字、錄音或拍名片。錄音時用 Web Speech API 顯示即時字幕，錄完再交給 Azure Speech 辨識。從語音或名片擷取的欄位，經使用者勾選才寫入。",
+          "用 16 張真實名片和 12 段真人錄音測試原型。在真人錄音的欄位擷取測試中，同一模型從 strict JSON schema 改用 json_object 後，編造欄位的情形從 3/24 降至 0/36。",
+          "將交情變化拆成可辨認的具體事件。模型提出理由，由使用者決定是否調整關係等級。原型測試的 20 個案例中，19 個連續三次都判斷正確。",
+          "每次查詢都核對資料擁有者，只將允許的欄位送給模型。錯誤紀錄僅保留類型與路由，不記錄名片內容或逐字稿。",
+          "用 Dockerfile 建置映像檔，手動部署至 Azure Container Apps。832 項自動化測試在本機通過，部署後也在雲端確認主要功能可用。"
         ],
         "tech": [
           "FastAPI",
@@ -297,115 +336,119 @@
       },
       {
         "id": "tabletop",
-        "name": "遊任有娛",
-        "context": "桌遊三方平台",
+        "name": "Tabletop TW",
+        "context": "桌遊推薦與 AI 語音主持",
         "period": "2026.11",
-        "role": "4 人團隊專題，主責 AI 推薦、語音主持與整合層",
-        "body": "玩家、開團主與桌遊店共用同一個平台。我負責條件式推薦 Agent、語音主持、店家與庫存，也撰寫交接文件、製作參考畫面，正式前端由組員製作。",
+        "role": "4 人團隊專題，主責推薦 Agent 與語音主持",
+        "body": "玩家、開團主和桌遊店共用這個平台。我負責依條件推薦桌遊、語音主持、店家與庫存功能，也撰寫交接文件並製作參考畫面。",
         "bullets": [
-          "自行撰寫推薦工具的呼叫迴圈，讓模型決定追問時機。用 SQL 篩選硬性條件、pgvector 比對偏好，以 RRF 合併名次，程式固定排序並檢查引用。",
-          "將 80 篇中英文心得切成 128 段，逐條覆核 30 個標籤。用 10 題、20 輪對話評估推薦結果，以 LLM 評審輔助人工檢查。",
-          "用 13 個節點的 LangGraph 管理主持流程與整局記憶，提供 8 個工具供模型使用。聲音由後端轉送，規則檢索沿用組員的模組。",
-          "改寫組員建立的 LLM 介面與測試替身，實作 Azure 串接，另建置 embedding 和即時語音整合層。",
-          "選用 Qwen Flash 處理即時對話，難題轉交 Azure 文字模型。語音主持目前為未上線的專題原型。"
+          "自行設計推薦工具的呼叫流程，讓模型決定何時追問。先用 SQL 篩選人數、時長與年齡，再以 pgvector 比對偏好，用 RRF 合併排名。程式固定推薦順序，剔除無效引用。",
+          "將 80 篇中英文桌遊心得切成 128 段，逐一審核 30 個標籤。用 10 題、20 輪對話測試推薦結果，人工檢查時參考 LLM 評審的建議。",
+          "試聽時發現語音模型一被打斷就可能跳過流程，改用 13 個 LangGraph 節點管理進度和整局記憶。模型透過 8 個工具查規則或送出指令。",
+          "沿用組員的規則檢索服務，新增只取回資料的查詢方式。語音由後端轉送給 Qwen Flash，難題再交給 Azure 文字模型。語音主持仍是未上線的原型。",
+          "改寫組員建立的 LLM 介面與測試替身，完成 Azure 串接，另負責向量嵌入與即時語音服務的整合。"
         ],
         "tech": ["FastAPI", "pgvector", "LangGraph", "Qwen Flash", "RRF", "Azure OpenAI", "pytest"],
         "media": null,
-        "credit": "前端由組員製作"
+        "credit": "正式前端頁面由組員製作"
       },
       {
         "id": "harness",
-        "name": "AI 協作開發治理",
+        "name": "Harness",
         "short": "Harness",
-        "context": "Harness",
+        "context": "AI 協作開發與品質管理",
         "period": "2025 – now",
-        "role": "規劃開發流程、撰寫規格與驗收情境",
-        "body": "使用 Claude Code、Codex 與 Orca ADE 協作開發近 2 年，採用規格驅動開發（SDD）與測試驅動開發（TDD）。兩個 AI 專題都先寫決策票、規格與驗收情境，再進入實作。",
+        "role": "制定開發規格、分派工作並設計驗收情境",
+        "body": "近 2 年來，我用 Claude Code、Codex 與 Orca ADE 協作開發。兩個 AI 專題都先記錄決策、訂出規格與驗收條件，再進入實作，合計留下 9 份架構決策紀錄。",
         "bullets": [
-          "在心上 OnMind 決定需求與驗收條件，由 Claude Code 協助規劃與審查，Codex 負責實作。",
-          "在遊任有娛用決策地圖記錄前提，以 Orca ADE 分派工作，需求改變時逐項確認哪些前提已經失效。",
-          "在工單系統工作坊用 OpenSpec 撰寫規格，將開發、唯讀審查與安全預檢分開，建置及測試通過後再由人驗收。"
+          "在 OnMind，我決定需求與驗收標準，交由 Claude Code 協助規劃和審查，Codex 負責實作。",
+          "在 Tabletop TW，我用決策地圖記錄各項設計的前提，透過 Orca ADE 分派工作。需求變動時，逐項檢查哪些假設已經失效。",
+          "在 ai-workflow-workshop 課程中，我依課程範本設定開發、唯讀審查與安全預檢三個 AI 角色。從 OpenSpec 規格到人工驗收，交付的工單功能通過全部 59 項測試。"
         ],
         "tech": ["Claude Code", "Codex", "Orca ADE", "OpenSpec", "SDD", "TDD"]
       }
     ],
     "education": [
-      ["緯育 TibaMe", "商務AI應用人才養成班，300+ 小時", "2026.09 – 2026.12"],
+      ["緯育 TibaMe", "商務AI應用人才養成班，338 小時，已結訓", "2026.09 – 2026.12"],
       ["淡江大學", "日本語文系學士", "2010.09 – 2014.06"],
-      ["麗澤大學", "日本千葉縣，日語語言文化交換學生", "2012.09 – 2013.08"]
+      ["麗澤大學", "赴日本千葉縣交換留學，研習日語與日本文化", "2012.09 – 2013.08"]
     ],
     "awards": [
-      ["證照", "Building RAG Agents with LLMs", "NVIDIA DLI｜2026.10"],
+      ["證照", "Building RAG Agents with LLMs", "NVIDIA Deep Learning Institute｜2026.10.28"],
       ["語言", "JLPT N1", "日本國際交流基金會"],
-      ["語言", "TOEIC 750", "ETS"],
+      ["語言", "TOEIC 750", "ETS｜藍色證書"],
       ["獎項", "創客培訓營首獎", "國立中興大學"],
       ["獎項", "傑出表現獎", "戴爾卡內基訓練"]
     ]
   },
   "skills": {
-    "intro": "從模型選型、後端部署到行動開發，依實際使用過的產品、專題與課程整理。",
-    "badges": { "live": "產品上線", "project": "專題實作", "course": "課程實作" },
+    "intro": "我用 FastAPI 串接模型與資料庫，用 Swift 開發 iOS 產品。點選分類可查看各項技術的實作經驗。",
+    "badges": {
+      "live": "已上線產品",
+      "project": "專案實作",
+      "course": "課堂實作"
+    },
     "groups": [
       {
         "icon": "brain-circuit",
         "title": "AI Agent 與 LLM",
         "rows": [
-          ["RAG、Tool Use、RRF", "project", "遊任有娛"],
-          ["LangGraph", "project", "遊任有娛"],
-          ["評估題組與 LLM 評審", "project", "遊任有娛"],
-          ["欄位限制與人工覆核", "live", "心上 OnMind"],
-          ["MCP、LangChain、Microsoft Agent Framework", "course", "緯育 TibaMe"]
+          ["RAG、工具呼叫與 RRF 排序", "project", "Tabletop TW"],
+          ["LangGraph 流程與記憶管理", "project", "Tabletop TW"],
+          ["對話評估題組與 LLM 評審", "project", "Tabletop TW"],
+          ["限制模型可讀欄位、人工覆核", "live", "OnMind"],
+          ["FastMCP、LangChain、Microsoft Agent Framework", "course", "緯育 TibaMe"]
         ]
       },
       {
         "icon": "cloud",
         "title": "模型與雲端服務",
         "rows": [
-          ["Azure OpenAI、gpt-realtime", "live", "心上 OnMind"],
-          ["Azure Document Intelligence", "live", "心上 OnMind"],
-          ["Azure Speech", "live", "AI-Bag / 心上 OnMind"],
-          ["Qwen Flash", "project", "遊任有娛"],
-          ["Ollama", "course", "緯育 TibaMe"]
+          ["Azure OpenAI、gpt-realtime", "live", "OnMind"],
+          ["Azure Document Intelligence 名片辨識", "live", "OnMind"],
+          ["Azure Speech 語音辨識", "live", "AI-Bag、OnMind"],
+          ["Qwen Flash 即時語音", "project", "Tabletop TW"],
+          ["Ollama 地端模型", "course", "緯育 TibaMe"]
         ]
       },
       {
         "icon": "database",
-        "title": "後端與 AI 開發工具",
+        "title": "後端與雲端部署",
         "rows": [
-          ["FastAPI、MongoDB", "live", "心上 OnMind"],
-          ["Azure Container Apps、Dockerfile", "live", "心上 OnMind"],
-          ["Google OAuth、Calendar API", "live", "心上 OnMind"],
-          ["PostgreSQL、pgvector", "project", "遊任有娛"],
-          ["Python、SQLAlchemy、pytest", "project", "遊任有娛"]
+          ["FastAPI、MongoDB", "live", "OnMind"],
+          ["Dockerfile、Azure Container Apps", "live", "OnMind"],
+          ["Google OAuth、Google Calendar API", "live", "OnMind"],
+          ["PostgreSQL、pgvector 向量檢索", "project", "Tabletop TW"],
+          ["Python、SQLAlchemy、pytest", "project", "Tabletop TW"]
         ]
       },
       {
         "icon": "smartphone",
-        "title": "iOS 與行動開發",
+        "title": "iOS 應用開發",
         "rows": [
           ["Swift、UIKit、MVVM-C", "live", "AI-Bag"],
-          ["Swift Concurrency、Combine", "live", "AI-Bag / TalkMate"],
-          ["WebRTC、WebSocket", "live", "TalkMate / 心上 OnMind"],
+          ["Swift Concurrency、Combine", "live", "AI-Bag、TalkMate"],
+          ["WebRTC、WebSocket 即時通訊", "live", "TalkMate"],
           ["SwiftUI、SwiftData", "project", "Task Manager"]
         ]
       },
       {
         "icon": "git-pull-request",
-        "title": "開發協作與 AI 工具",
+        "title": "開發協作與審查",
         "rows": [
-          ["Claude Code、Codex、Orca ADE", "project", "AI 協作開發治理"],
-          ["Git 與程式碼審查", "project", "遊任有娛"],
+          ["Claude Code、Codex、Orca ADE", "project", "Harness"],
+          ["Git、GitHub PR 與程式碼審查", "project", "Tabletop TW"],
           ["Jira、Figma、Swagger", "live", "AI-Bag"],
-          ["OpenSpec", "course", "工單系統工作坊"]
+          ["OpenSpec 規格驅動開發", "course", "ai-workflow-workshop"]
         ]
       },
       {
         "icon": "languages",
-        "title": "語言",
+        "title": "語言能力",
         "rows": [
-          ["中文", null, "母語"],
-          ["日文", null, "JLPT N1 / 麗澤大學交換學生"],
-          ["英文", null, "TOEIC 750 / 全富數位"]
+          ["中文（繁體）", null, "母語"],
+          ["日語", null, "JLPT N1｜商務溝通"],
+          ["英語", null, "TOEIC 750｜專業工作能力"]
         ]
       }
     ]

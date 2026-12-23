@@ -158,37 +158,24 @@ function communication(scene, resolution, curve, { trace = true, start = 0, end 
   };
 }
 
-function onMind(scene, resolution) {
-  // The original faces remain still. Two complementary arcs rise into the
-  // foreground and return to the exact temple markers in the illustration.
-  const from = [318, 309, 0],
-    to = [970, 498, 0];
+function posterSignal(scene, resolution, path) {
+  // Use the poster's fallback trace as the center of the two moving strands.
+  const length = path.getTotalLength();
+  const segments = 64;
+  const samples = Array.from({ length: segments + 1 }, (_, i) => path.getPointAtLength((length * i) / segments));
   const link = new THREE.Group();
   scene.add(link);
-  link.position.set(...from);
-  const axis = V(...to)
-    .sub(link.position)
-    .normalize();
-  function localPath(points) {
-    const curve = spline([from, ...points, to]);
-    curve.points.forEach((p) => p.sub(link.position));
-    return curve;
+  link.position.set(samples[0].x, samples[0].y, 0);
+  const end = samples.at(-1);
+  const axis = V(end.x, end.y).sub(link.position).normalize();
+  function strand(depth) {
+    const points = samples.map(({ x, y }, i) =>
+      V(x, y, depth * Math.sin((Math.PI * i) / segments)).sub(link.position)
+    );
+    return new THREE.CatmullRomCurve3(points);
   }
-  const send = localPath([
-    [408, 290, 30],
-    [513, 320, 100],
-    [625, 411, 150],
-    [727, 448, 125],
-    [810, 436, 62],
-    [891, 462, 18],
-  ]);
-  const receive = localPath([
-    [407, 296, -25],
-    [511, 331, -82],
-    [625, 411, -128],
-    [729, 372, -110],
-    [837, 420, -65],
-  ]);
+  const send = strand(70);
+  const receive = strand(-60);
   const outgoing = communication(link, resolution, send, { trace: false });
   const incoming = communication(link, resolution, receive, { trace: false, start: 1, end: 0 });
   const strands = new Lights();
@@ -541,7 +528,7 @@ function book(scene, resolution) {
   };
 }
 
-const builders = { onmind: onMind, tabletop, 'ai-bag': book };
+const builders = { onmind: posterSignal, tabletop, 'ai-bag': book, talkmate: posterSignal };
 
 export function mountSculpture(el, id) {
   const canvas = document.createElement('canvas');
@@ -557,9 +544,10 @@ export function mountSculpture(el, id) {
   const camera = new THREE.OrthographicCamera(0, SIZE, 0, -SIZE, 1, 4000);
   camera.position.z = 2000;
   const resolution = { value: 1 };
-  const overlay = id === 'onmind';
+  const tracer = el.querySelector('.case-signal');
+  const overlay = builders[id] === posterSignal;
   renderer.setClearColor(overlay ? 0x000000 : 0x01052a);
-  const animate = builders[id](scene, resolution);
+  const animate = builders[id](scene, resolution, tracer.querySelector('path'));
   const events = new AbortController();
   const listener = { signal: events.signal };
   let active = false,
@@ -584,7 +572,6 @@ export function mountSculpture(el, id) {
     pointerEvents: 'none',
     mixBlendMode: overlay ? 'screen' : 'normal',
   });
-  const tracer = el.querySelector('.case-signal');
   el.append(canvas);
 
   function draw() {
@@ -596,7 +583,7 @@ export function mountSculpture(el, id) {
     const width = el.clientWidth;
     if (!width || disposed || lost) return;
     // A short mobile crop must still leave room for the die and the highest
-    // point of the page turn. The face overlay always follows the cover crop.
+    // point of the page turn. Signal overlays follow the poster crop.
     camera.zoom = overlay ? 1 : Math.min(1, Math.max(0.8, el.clientHeight / (width * 0.95)));
     camera.updateProjectionMatrix();
     const size = Math.min(SIZE, Math.ceil(width * Math.min(2, devicePixelRatio)));

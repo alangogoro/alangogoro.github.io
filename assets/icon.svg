@@ -1,5 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
- <rect width="64" height="64" rx="14" fill="#010635"/>
- <path d="m5 44 15-21 14 18m-3-7 11-14 17 24" fill="none" stroke="#f5fbff" stroke-width="4.4"/>
- <circle cx="42" cy="20" r="5" fill="#ff36b7" stroke="#fff" stroke-width="2"/>
+  <defs>
+    <linearGradient id="ridge" x1="0" y1="1" x2=".8" y2="0">
+      <stop stop-color="#24d5ff"/>
+      <stop offset=".57" stop-color="#a4f5ff"/>
+      <stop offset="1" stop-color="#f6fcff"/>
+    </linearGradient>
+    <linearGradient id="signal" x1=".47" y1="0" x2=".85" y2="1">
+      <stop stop-color="#438aff"/>
+      <stop offset=".68" stop-color="#4ce8ff"/>
+      <stop offset="1" stop-color="#bcfbff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#ridge)" d="M1 53 27.5 13Q32 6.2 36.5 13L44 24l-7 3-5-7.5-20 30Z"/>
+  <path fill="url(#signal)" d="M17 49Q28 38 43 29Q47.4 26 50 30.4L63 53h-8.6L45 37Q32 42 17 49Z"/>
+  <circle cx="46.4" cy="29.6" r="4.55" fill="#ff20ad" stroke="#fff" stroke-width="1.7"/>
 </svg>

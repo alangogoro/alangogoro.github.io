@@ -16,6 +16,7 @@
   --portraitTerrain: url('./assets/portrait.webp');
   --portrait: url('./assets/alan.webp');
   --onmind: url('./assets/onmind.webp');
+  --talkmate: url('./assets/talkmate.webp');
   --tabletop: url('./assets/tabletop.webp');
   --bag: url('./assets/bag.webp');
 }
@@ -154,13 +155,14 @@ svg {
   border-color: #90b9ff21;
 }
 .logo {
-  gap: 1em;
+  gap: 0.72em;
   font-weight: 550;
   letter-spacing: 0.21em;
   font-size: clamp(19px, 1.74vw, 29px);
 }
-.logo svg {
-  width: 2.28em;
+.logo img {
+  width: 1.86em;
+  height: auto;
 }
 .top-actions {
   gap: clamp(24px, 3vw, 52px);
@@ -811,6 +813,11 @@ svg {
   font-size: 16px;
   letter-spacing: 0.04em;
   gap: 10px;
+}
+.contact-links a[href^="tel:"] {
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
 }
 .contact-links .lucide {
   color: var(--cyan);
