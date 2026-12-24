@@ -50,6 +50,7 @@ test('Local assets, no external scripts, complete share metadata at a Pages subp
   }
   assert.equal(data.person.github, 'https://github.com/alangogoro');
   assert.deepEqual(links.filter((href) => href.includes('github.com/')), [data.person.github]);
+  assert.deepEqual(matches(/href="tel:[^"]+"[^>]*>.*?<\/svg>([^<]*)<\/a>/g), ['Phone', 'Phone']);
   const outsideDialLinks = html.replaceAll('href="' + phone + '"', '');
   assert.ok(!outsideDialLinks.includes(data.person.phone));
   assert.ok(!outsideDialLinks.includes(phone.slice(4)));

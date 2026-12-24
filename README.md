@@ -23,7 +23,7 @@ npm start
 
 ## 更新內容
 
-- `person`、`meta`、`nav`、`ui` 管理聯絡方式、分享文案、導覽與介面文字。名片和頁尾的電話只顯示圖示，`tel:` 連結仍包含公開可讀的號碼。
+- `person`、`meta`、`nav`、`ui` 管理聯絡方式、分享文案、導覽與介面文字。名片和頁尾的電話顯示圖示及 Phone 文字，`tel:` 連結仍包含公開可讀的號碼。
 - `home`、`featured` 管理自介、指標、核心能力、成就卡、決策視窗與名片亮點。`featured` 的順序決定作品編號。
 - `career.jobs`、`career.projects` 管理工作及專案。請保留既有的 `id`，以維持外部連結。新增項目時，使用唯一的英數短名與連字號。
 - `skills.groups` 的每列依序是技術名稱、證據類型和實作場景。類型可填 `live`、`project`、`course`，不標示時用 `null`。

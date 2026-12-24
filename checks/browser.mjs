@@ -49,7 +49,7 @@ async function validate(name) {
       assert.match(label, /電話|致電|撥打/);
       assert.doesNotMatch(label, /\p{N}/u);
       assert.ok(await link.and(p.getByRole('link', { name: label, exact: true })).isVisible());
-      assert.equal((await link.textContent()).trim(), '');
+      assert.equal((await link.textContent()).trim(), 'Phone');
       assert.ok(await link.locator('svg:only-child').isVisible());
       assert.equal(await link.locator('use').getAttribute('href'), '#i-phone');
     };

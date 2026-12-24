@@ -81,9 +81,9 @@ export function navigation({ D, ui, person, icon, two }) {
     person.linkedin
   }" target="_blank" rel="noopener">${icon('linkedin')}${ui.linkedin}</a><a href="mailto:${
     person.email
-  }">${icon('mail')}${ui.email}</a><a href="tel:${person.phone.replaceAll('-', '')}" aria-label="撥打${
+  }">${icon('mail')}${ui.email}</a><a href="tel:${person.phone.replaceAll('-', '')}" aria-label="${
     ui.phone
-  }">${icon('phone')}</a></div>`;
+  }，撥打電話">${icon('phone')}${ui.phone}</a></div>`;
   const close = `<button class="circle-link close-dialog" data-close aria-label="${ui.close}">${icon(
     'x'
   )}</button>`;
